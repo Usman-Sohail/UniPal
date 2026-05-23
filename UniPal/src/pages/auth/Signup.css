@@ -1,0 +1,155 @@
+/* Signup.css*/
+
+/* Reset margin and padding for html and body */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+/* Container for the entire login page */
+.login-container {
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+}
+
+/* Left section containing the logo and image */
+.login-left {
+  margin: 20px;
+  height: 100%;
+  background-color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+
+/* to fix scrolling issue box sizing is used*/
+* {
+  box-sizing: border-box;
+}
+
+/* Logo at the top */
+.login-logo-and-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  align-self: flex-start; /*push logo to left at start of flex */
+  margin: 25px;
+  margin-bottom: 100px; /*push logo up a little*/
+  margin-top: 0px;
+}
+#login-unipal-logo {
+  margin-bottom: 20px;
+}
+
+.login-logo-text {
+  font-weight: bold;
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: rgb(26, 62, 193);
+}
+
+/* Student image */
+.student-image {
+  width: 80%; /* Adjust the image width */
+  margin-left: 280px;
+  z-index: 1;
+}
+
+/* Right section containing the form */
+.login-right {
+  height: 100%;
+
+  background-color: #d1ecea;
+  padding: 20px;
+  flex: 1.5; /*making right a little bigger than left */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-top-left-radius: 35px; /* Top-left corner */
+  border-bottom-left-radius: 35px; /* Bottom-left corner */
+}
+
+/* Login title */
+.login-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Google login button */
+.google-login-btn {
+  display: flex; /* tpo display sign in with google text inline with Img*/
+  gap: 5px; /* gap b/w text and img*/
+  background-color: #d1ecea;
+  border: none;
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 20px;
+}
+
+.google-login-btn img {
+  width: 40px; /* Adjust the Google sign-in image size */
+}
+
+/* OR text separator */
+.or-text {
+  margin: 10px 0;
+  font-size: 16px;
+  color: #888;
+}
+
+/* Input fields for username and password */
+.input-field {
+  margin-bottom: 15px;
+  width: 80%;
+}
+
+.input-field input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #d1ecea;
+  /* border: 1px solid #ccc; */
+  font-size: 16px;
+  border: none;
+  margin: 15px;
+  border-bottom: 1px solid #c4c4c4;
+}
+
+/* Login button */
+.login-btn {
+  background-color: #0056b3; /* UniPal blue color */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 70%;
+  font-size: 16px;
+  margin: 15px;
+  margin-top: 25px;
+}
+
+/* Signup text below the login button */
+.signup-text {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.signup-text a {
+  color: #0056b3;
+  text-decoration: none;
+  font-weight: bold;
+}
