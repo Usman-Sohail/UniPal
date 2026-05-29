@@ -8,14 +8,14 @@ A university student companion platform that consolidates peer-driven academic k
 
 ## Features
 
-- **Teacher Reviews** — multi-axis scoring (teaching methodology, clarity, grading style, etc.), tags, take-again indicator, and aggregated stats per teacher
-- **Course Reviews** — difficulty, materials, practical application ratings, pros/cons, prerequisites
-- **Mentorship** — browse active mentors, view full mentor profiles, mentor dashboard with profile setup and image upload
-- **Book Donation** — donate and browse second-hand textbooks with contact details
-- **Discussion Forum** — community Q&A (frontend complete; backend in progress)
-- **Student Dashboard** — profile management, settings, book donation form
-- **Auth** — separate email/password flows for students and mentors; JWT-protected routes
-- **Chatbot Widget** — floating UI (AI backend in progress)
+- **Teacher Reviews:** multi-axis scoring (teaching methodology, clarity, grading style, etc.), tags, take-again indicator, and aggregated stats per teacher
+- **Course Reviews:** difficulty, materials, practical application ratings, pros/cons, prerequisites
+- **Mentorship:** browse active mentors, view full mentor profiles, mentor dashboard with profile setup and image upload
+- **Book Donation:** donate and browse second-hand textbooks with contact details
+- **Discussion Forum:** community Q&A (frontend complete; backend in progress)
+- **Student Dashboard:** profile management, settings, book donation form
+- **Auth:** separate email/password flows for students and mentors; JWT-protected routes
+- **Chatbot Widget:** floating UI (AI backend in progress)
 
 ---
 
@@ -24,20 +24,15 @@ A university student companion platform that consolidates peer-driven academic k
 **Frontend**
 - React 18 + Vite
 - React Router DOM v6 (20+ routes, nested dashboards)
-- Tailwind CSS (primary) + MUI (student dashboard)
-- Framer Motion (mentor browsing animations)
+- Tailwind CSS with custom design tokens (The Ledger system)
+- Framer Motion (page-entry animations only)
 - Axios
 
 **Backend**
 - Node.js + Express
 - PostgreSQL + Prisma (migrated from MongoDB)
 - JWT + bcrypt
-- Multer (local file uploads for mentor profiles, migrating to Supabase Storage)
-
-**Planned**
-- PostgreSQL + Prisma (replacing MongoDB — full migration plan written)
-- Supabase (Postgres + Storage + Auth)
-- Zustand + TanStack Query (replacing per-component axios + localStorage)
+- Multer (local file uploads for mentor profiles)
 
 ---
 
@@ -47,11 +42,11 @@ A university student companion platform that consolidates peer-driven academic k
 Browser (React SPA / Vite)
         │  HTTP + axios
         ▼
-Express Server (port 5000)
+Express Server (port 8000)
   ├── cors / body-parser
   ├── authenticateToken (JWT middleware)
   ├── multer (multipart → uploads/)
-  └── Routes → Mongoose Models → MongoDB (localhost:27017)
+  └── Routes → Prisma Client → PostgreSQL
 ```
 
 **Target (production):**
@@ -67,7 +62,7 @@ Express API
                        Supabase Storage (replaces uploads/)
 ```
 
-The services layer is the only layer that changes during the MongoDB → PostgreSQL migration. Routes, controllers, middleware, and validators stay untouched throughout all migration phases.
+The services layer is the only layer that changes during the MongoDB to PostgreSQL migration. Routes, controllers, middleware, and validators stay untouched throughout all migration phases.
 
 ---
 
@@ -75,9 +70,9 @@ The services layer is the only layer that changes during the MongoDB → Postgre
 
 ```
 unipal/
-├── UniPal/                        # React frontend (Vite)
+├── frontend/                      # React frontend (Vite)
 │   └── src/
-│       ├── components/            # Shared/reusable UI (Navbar, Footer, PrivateRoute, Chatbot)
+│       ├── components/            # Shared UI (Navbar, Footer, PrivateRoute, Chatbot)
 │       ├── pages/                 # Route-level components, grouped by feature
 │       │   ├── auth/              # Login, Signup, LoginMentor, SignupMentor
 │       │   ├── teachers/          # List, detail, review form
@@ -87,14 +82,10 @@ unipal/
 │       │   ├── donations/         # Book listing and detail
 │       │   ├── dashboard/         # Student dashboard pages
 │       │   └── mentor-dashboard/  # Mentor dashboard pages
-│       ├── services/              # API call functions (axios)
-│       ├── hooks/                 # Custom React hooks
-│       ├── store/                 # Global state (Zustand)
-│       ├── utils/                 # Shared helpers
 │       ├── App.jsx                # Router root
 │       └── main.jsx               # Vite entry
 │
-└── server/                        # Express backend
+└── backend/                       # Express backend
     ├── middleware/                # auth.js (JWT verification)
     ├── routes/                    # Express routers
     ├── prisma/                    # Prisma schema + migrations
@@ -142,37 +133,35 @@ git clone <repo-url>
 cd unipal
 
 # Frontend
-cd UniPal && npm install
+cd frontend && npm install
 
 # Backend
-cd ../server && npm install
+cd ../backend && npm install
 ```
 
 ### Run
 
 ```bash
-# Terminal 1 — backend
-cd server && node index.js
+# Terminal 1 (backend)
+cd backend && node index.js
 
-# Terminal 2 — frontend
-cd UniPal && npm run dev
+# Terminal 2 (frontend)
+cd frontend && npm run dev
 ```
 
-Frontend: `http://localhost:5173` · Backend: `http://localhost:5000`
+Frontend: `http://localhost:5173` · Backend: `http://localhost:8000`
 
 ---
 
 ## Challenges
 
-**Dual auth entity problem** — students and mentors are entirely separate user types with separate registration, login, and dashboard flows, but share the same JWT structure and localStorage key. The conflict between the two auth flows shaped most of the auth architecture decisions and informed the planned role-based access redesign.
+**Service layer as migration firewall:** the MongoDB to Postgres migration is structured so routes, controllers, middleware, and validators are untouched across all six phases. Only the services layer swaps — one domain at a time, with both databases live in parallel until Mongoose is removed in the final phase. Each phase is independently testable and rollback-safe without cross-domain coordination.
 
-**String-keyed reviews without canonical entities** — teacher and course reviews are grouped by name string (`teacherName`, `courseName`), not by a foreign key to a Teacher or Course entity. Aggregating stats, handling case-insensitive matches, and planning the Postgres migration all required working within this constraint without breaking the existing API surface.
+**UUID over cuid:** the original plan used `cuid()` strings. We went with `uuid()` and `@db.Uuid` (native Postgres 16-byte binary vs a 25-char string) for index efficiency and direct alignment with Supabase Auth's UUID-based user records. That matters for Google OAuth: Supabase user IDs map 1:1 to application user IDs without a lookup join.
 
-**Incremental Postgres migration design** — the migration plan runs MongoDB and Postgres side-by-side, migrating one domain per phase (User → Mentor → TeacherReview → CourseReview → BookDonation → Dashboard). The services layer is the only layer that changes; routes, controllers, and validators stay untouched throughout, isolating migration risk to a single layer.
+**Two-query groupBy for enum aggregation:** teacher and course stat pages need average ratings and take-again percentages grouped by name. Prisma's `groupBy` can't count a specific enum value in a single pass, so it's two queries (`_avg` + `_count` filtered by `takeAgain: 'yes'`) merged in the service layer. `@@index([teacherName])` and `@@index([courseName])` keep both scans cheap as review volume grows.
 
-**Nested Mongoose objects → flat SQL columns** — the Mentor model uses nested objects (`mentorshipPlan.description`, `contact.website`) and review models use a `ratings: { ... }` sub-object. These are flattened to typed columns in the Prisma schema, requiring careful response-shape mapping to avoid breaking the frontend.
-
-**File uploads on local disk** — mentor profile images live in `server/uploads/` and are served directly by Express. This works locally but doesn't survive a cloud redeploy. Supabase Storage is the planned fix, factored into the target architecture.
+**Backward-compatible response shapes across a flattening migration:** the Mongoose Mentor schema stored nested objects (`contact.website`, `mentorshipPlan.benefits`) that map to flat SQL columns (`contactWebsite`, `mentorshipBenefits`). Instead of a mid-migration breaking change, the service layer reconstructs the original nested shape in the response. One coordinated frontend PR handles the rename after the full migration is done.
 
 ---
 

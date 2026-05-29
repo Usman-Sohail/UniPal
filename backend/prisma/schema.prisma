@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────────────────
+
+enum TakeAgain {
+  yes
+  no
+}
+
+// ─── Models ──────────────────────────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  email     String   @unique
+  password  String
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  teacherReviews TeacherReview[]
+  courseReviews  CourseReview[]
+  bookDonations  BookDonation[]
+
+  @@map("users")
+}
+
+model Mentor {
+  id                    String   @id @default(uuid()) @db.Uuid
+  name                  String
+  email                 String   @unique
+  password              String
+  position              String?
+  company               String?
+  profileImage          String   @default("default-profile.png")
+  location              String?
+  rating                Float    @default(0)
+  reviewCount           Int      @default(0)
+  skills                String[]
+  about                 String?
+  mentorshipDescription String?
+  mentorshipBenefits    String[]
+  contactWebsite        String?
+  contactLinkedin       String?
+  isActive              Boolean  @default(false)
+  responseTime          String   @default("24 hours")
+  availableSpots        Int      @default(1)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([isActive])
+  @@map("mentors")
+}
+
+model TeacherReview {
+  id                   String    @id @default(uuid()) @db.Uuid
+  userId               String    @db.Uuid
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  teacherName          String
+  markingStyle         Int
+  gradingAspect        Int
+  teachingMethodology  Int
+  studentEngagement    Int
+  clarityOfExplanation Int
+  timelinessOfFeedback Int
+  classroomEnvironment Int
+  overallRating        Float
+  generalRemarks       String?
+  selectedTags         String[]
+  takeAgain            TakeAgain
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@index([teacherName])
+  @@index([userId])
+  @@map("teacher_reviews")
+}
+
+model CourseReview {
+  id                    String   @id @default(uuid()) @db.Uuid
+  userId                String   @db.Uuid
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  courseName            String
+  courseCategory        String
+  difficultyRating      Int
+  lengthRating          Int
+  materialsRating       Int
+  overallRating         Int
+  practicalApplications Boolean
+  realLifeRelevance     Boolean
+  recommendation        Boolean
+  generalReview         String
+  pros                  String[]
+  cons                  String[]
+  semesterOffered       String
+  creditHours           Int
+  prerequisites         String[]
+  program               String
+  tags                  String[]
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([courseName])
+  @@index([userId])
+  @@map("course_reviews")
+}
+
+model BookDonation {
+  id                     String   @id @default(uuid()) @db.Uuid
+  title                  String
+  author                 String
+  condition              String
+  availability           String
+  emailAddress           String
+  phoneNumber            String
+  preferredContactMethod String
+  donatedById            String   @db.Uuid
+  donatedBy              User     @relation(fields: [donatedById], references: [id], onDelete: Restrict)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([donatedById])
+  @@index([title, author])
+  @@map("book_donations")
+}

@@ -1,0 +1,162 @@
+/* ============================================================
+   UniPal — Design System "The Ledger"
+   Editorial · warm off-white · slate-blue accent · Fraunces + Inter
+   One button, one card, one input — applied everywhere.
+   Port these to tailwind.config.js (see Design System screen).
+   ============================================================ */
+
+:root {
+  /* ---- color ---- */
+  --bg:        #FAF7F2;   /* warm off-white page */
+  --surface:   #FFFFFF;   /* cards */
+  --surface-2: #F4EFE7;   /* subtle warm fill */
+  --ink:       #1F1B17;   /* near-black, warm */
+  --ink-2:     #5C5249;   /* secondary text */
+  --ink-3:     #8C7E6E;   /* muted labels */
+  --line:      #E7DFD3;   /* default border */
+  --line-2:    #EFE7DA;   /* hairline */
+
+  --accent:        #3C5A86;  /* slate blue — the one accent */
+  --accent-ink:    #2E466B;  /* hover / pressed */
+  --accent-soft:   #ECF0F7;  /* tinted fill (chips, eyebrow) */
+  --accent-line:   #CFD9E9;  /* tinted border */
+
+  --success:   #2F6B4F;  --success-soft: #E9F1EC;
+  --warn:      #B8842A;  --warn-soft:    #F6EEDD;
+  --danger:    #B4452F;  --danger-soft:  #F6E7E2;
+  --star:      #D9A52B;  /* rating gold */
+
+  /* ---- type ---- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* ---- radius / shadow / space ---- */
+  --r-sm: 6px; --r: 8px; --r-lg: 12px; --r-xl: 16px;
+  --sh-sm: 0 1px 2px rgba(31,27,23,.05);
+  --sh:    0 1px 3px rgba(31,27,23,.06), 0 6px 16px rgba(31,27,23,.05);
+  --sh-lg: 0 12px 40px rgba(31,27,23,.10);
+  --maxw: 1180px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -.02em; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* keyboard accessibility — consistent focus ring everywhere */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- layout ---------- */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
+.display { font-family: var(--font-display); }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--accent);
+}
+.muted { color: var(--ink-2); }
+.tnum  { font-variant-numeric: tabular-nums; }
+
+/* ---------- buttons (one primary, one secondary, one ghost) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14.5px; font-weight: 600; line-height: 1;
+  padding: 11px 18px; border-radius: var(--r); border: 1px solid transparent;
+  background: var(--accent); color: #fff; transition: background .15s, border-color .15s, transform .04s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--accent-ink); }
+.btn:active { transform: translateY(1px); }
+.btn.lg { padding: 13px 24px; font-size: 15.5px; }
+.btn.sm { padding: 8px 13px; font-size: 13.5px; }
+
+.btn-secondary {
+  background: var(--surface); color: var(--ink); border-color: var(--line);
+}
+.btn-secondary:hover { background: var(--surface-2); border-color: var(--ink-3); }
+
+.btn-ghost { background: transparent; color: var(--ink); border-color: transparent; }
+.btn-ghost:hover { background: var(--surface-2); }
+
+.btn-block { width: 100%; }
+
+/* ---------- inputs (one input style) ---------- */
+.input, textarea.input, select.input {
+  width: 100%; font-family: var(--font-sans); font-size: 14.5px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+  padding: 11px 14px; transition: border-color .15s, box-shadow .15s;
+}
+.input::placeholder { color: var(--ink-3); }
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field > label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.field .hint { font-size: 12px; color: var(--ink-3); }
+.input-search { position: relative; }
+.input-search .input { padding-left: 42px; }
+.input-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
+
+/* ---------- card (one card style — flat, hairline border, tiny shadow) ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+}
+.card.pad { padding: 22px; }
+.card-link { transition: border-color .15s, box-shadow .15s; cursor: pointer; }
+.card-link:hover { border-color: var(--accent-line); box-shadow: var(--sh); }
+
+/* ---------- tags & chips ---------- */
+.tag {  /* skill / topic tag — bordered, not a gray blob */
+  display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 500;
+  color: var(--ink-2); background: var(--surface); border: 1px solid var(--line);
+  padding: 4px 10px; border-radius: 999px;
+}
+.chip { /* status pill */
+  display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+}
+.chip.ok   { color: var(--success); background: var(--success-soft); }
+.chip.warn { color: var(--warn);    background: var(--warn-soft); }
+.chip.bad  { color: var(--danger);  background: var(--danger-soft); }
+.chip.accent { color: var(--accent); background: var(--accent-soft); }
+
+/* ---------- rating visuals ---------- */
+.stars { display: inline-flex; gap: 2px; color: var(--star); }
+.stars .off { color: var(--line); }
+.ratebar { height: 7px; background: var(--line-2); border-radius: 999px; overflow: hidden; }
+.ratebar > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+
+/* ---------- skeleton & empty states ---------- */
+.skel { background: linear-gradient(90deg, var(--surface-2) 25%, #EEE7DB 37%, var(--surface-2) 63%);
+  background-size: 400% 100%; animation: shimmer 1.3s ease infinite; border-radius: 6px; }
+@keyframes shimmer { 0% { background-position: 100% 0 } 100% { background-position: 0 0 } }
+.empty { text-align: center; padding: 56px 24px; color: var(--ink-2); }
+.empty .ic { width: 56px; height: 56px; border-radius: 50%; background: var(--surface-2);
+  display: inline-flex; align-items: center; justify-content: center; color: var(--ink-3); margin-bottom: 14px; }
+
+/* ---------- placeholder image ---------- */
+.ph {
+  background-color: var(--surface-2);
+  background-image: repeating-linear-gradient(135deg, rgba(31,27,23,.045) 0 10px, transparent 10px 20px);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ink-3); text-align: center;
+}
+
+/* ---------- avatar ---------- */
+.avatar { border-radius: 50%; object-fit: cover; background: var(--surface-2); }
+.avatar.sq { border-radius: var(--r); }
+
+/* ---------- divider ---------- */
+.hr { height: 1px; background: var(--line); border: 0; margin: 0; }

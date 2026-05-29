@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UniPal — Visual Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+
+  /* striped placeholder shared */
+  .ph {
+    background-image: repeating-linear-gradient(135deg, rgba(0,0,0,.05) 0 10px, rgba(0,0,0,0) 10px 20px);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  /* ============ DIRECTION A — "The Ledger" terracotta editorial ============ */
+  .A { font-family: 'Inter', sans-serif; background: #FAF7F2; color: #1F1B17; width: 100%; height: 100%; }
+  .A-serif { font-family: 'Fraunces', serif; }
+  .A-nav { display:flex; align-items:center; justify-content:space-between; padding: 22px 40px; border-bottom: 1px solid #E7DFD3; }
+  .A-brand { display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:22px; letter-spacing:-.01em; }
+  .A-mark { width:30px; height:30px; border-radius:8px; background:var(--aA,#C2603F); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Fraunces',serif; font-weight:600; font-size:18px; }
+  .A-navlinks { display:flex; gap:28px; font-size:14.5px; color:#5C5249; font-weight:500; }
+  .A-navlinks span:first-child { color:#1F1B17; position:relative; }
+  .A-navlinks span:first-child::after { content:''; position:absolute; left:0; right:0; bottom:-22px; height:2px; background:var(--aA,#C2603F); }
+  .A-auth { display:flex; gap:12px; align-items:center; }
+  .A-ghost { font-size:14.5px; font-weight:600; color:#1F1B17; padding:9px 16px; }
+  .A-btn { background:var(--aA,#C2603F); color:#fff; font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:8px; border:none; }
+  .A-hero { display:grid; grid-template-columns: 1.05fr .95fr; gap:48px; padding:64px 40px 56px; align-items:center; }
+  .A-eyebrow { font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--aA,#C2603F); margin-bottom:20px; }
+  .A-h1 { font-family:'Fraunces',serif; font-weight:600; font-size:58px; line-height:1.02; letter-spacing:-.02em; margin:0 0 22px; }
+  .A-h1 em { font-style:italic; color:var(--aA,#C2603F); }
+  .A-lede { font-size:18px; line-height:1.55; color:#5C5249; max-width:440px; margin:0 0 30px; }
+  .A-cta { display:flex; gap:14px; align-items:center; }
+  .A-cta2 { font-size:15px; font-weight:600; color:#1F1B17; border:1px solid #D8CDBE; padding:11px 18px; border-radius:8px; background:#fff; }
+  .A-photo { height:360px; border-radius:14px; overflow:hidden; border:1px solid #E7DFD3; color:#9A8C7A; background:#F2EADF; }
+  .A-stats { display:flex; gap:0; border-top:1px solid #E7DFD3; border-bottom:1px solid #E7DFD3; }
+  .A-stat { flex:1; padding:26px 40px; border-right:1px solid #E7DFD3; }
+  .A-stat:last-child { border-right:none; }
+  .A-statnum { font-family:'Fraunces',serif; font-weight:600; font-size:38px; letter-spacing:-.02em; }
+  .A-statlbl { font-size:13.5px; color:#5C5249; margin-top:2px; }
+
+  /* ============ DIRECTION B — "Campus" forest green, crisp academic ============ */
+  .B { font-family:'Inter', sans-serif; background:#FBFAF7; color:#16201A; width:100%; height:100%; }
+  .B-disp { font-family:'Space Grotesk', sans-serif; }
+  .B-nav { display:flex; align-items:center; justify-content:space-between; padding:20px 40px; background:#fff; border-bottom:1px solid #E6E8E2; }
+  .B-brand { display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:21px; letter-spacing:-.02em; }
+  .B-mark { width:30px; height:30px; border-radius:50%; background:#2F6B4F; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; }
+  .B-navlinks { display:flex; gap:26px; font-size:14.5px; color:#4A5650; font-weight:500; }
+  .B-navlinks span:first-child { color:#2F6B4F; font-weight:600; }
+  .B-auth { display:flex; gap:10px; align-items:center; }
+  .B-ghost { font-size:14.5px; font-weight:600; color:#16201A; padding:9px 14px; }
+  .B-btn { background:#2F6B4F; color:#fff; font-size:14.5px; font-weight:600; padding:10px 18px; border-radius:6px; border:none; }
+  .B-hero { display:grid; grid-template-columns:1fr 1fr; gap:44px; padding:60px 40px 52px; align-items:center; }
+  .B-eyebrow { display:inline-flex; align-items:center; gap:8px; background:#EAF1EC; color:#2F6B4F; font-size:12.5px; font-weight:600; padding:6px 12px; border-radius:999px; margin-bottom:20px; }
+  .B-h1 { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:54px; line-height:1.04; letter-spacing:-.03em; margin:0 0 20px; }
+  .B-h1 span { color:#2F6B4F; }
+  .B-lede { font-size:17.5px; line-height:1.55; color:#4A5650; max-width:430px; margin:0 0 28px; }
+  .B-cta { display:flex; gap:12px; }
+  .B-cta2 { font-size:15px; font-weight:600; color:#16201A; border:1px solid #D3D9D2; padding:11px 18px; border-radius:6px; background:#fff; }
+  .B-photo { height:350px; border-radius:10px; overflow:hidden; border:1px solid #E6E8E2; color:#8FA396; background:#EEF2EC; }
+  .B-stats { display:flex; background:#2F6B4F; color:#fff; border-radius:10px; margin:0 40px; overflow:hidden; }
+  .B-stat { flex:1; padding:24px 30px; border-right:1px solid rgba(255,255,255,.16); }
+  .B-stat:last-child { border-right:none; }
+  .B-statnum { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:36px; letter-spacing:-.02em; }
+  .B-statlbl { font-size:13.5px; color:#C9DBCF; margin-top:2px; }
+
+  /* ============ DIRECTION C — "Bulletin" muted teal, community board ============ */
+  .C { font-family:'Inter', sans-serif; background:#F6F2EA; color:#1C2422; width:100%; height:100%; }
+  .C-disp { font-family:'Bricolage Grotesque', sans-serif; }
+  .C-nav { display:flex; align-items:center; justify-content:space-between; padding:20px 40px; }
+  .C-brand { display:flex; align-items:center; gap:10px; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:22px; letter-spacing:-.02em; }
+  .C-mark { width:30px; height:34px; background:#1F7A77; color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:15px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); }
+  .C-navlinks { display:flex; gap:24px; font-size:14.5px; color:#52605C; font-weight:500; }
+  .C-navlinks span:first-child { color:#1C2422; border-bottom:2px solid #E0892F; padding-bottom:3px; }
+  .C-auth { display:flex; gap:10px; align-items:center; }
+  .C-ghost { font-size:14.5px; font-weight:600; color:#1C2422; padding:9px 14px; }
+  .C-btn { background:#1F7A77; color:#fff; font-size:14.5px; font-weight:700; padding:10px 18px; border-radius:8px; border:none; }
+  .C-hero { display:grid; grid-template-columns:1.1fr .9fr; gap:44px; padding:48px 40px 44px; align-items:center; }
+  .C-tape { display:inline-block; background:#E0892F; color:#fff; font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; padding:5px 12px; transform:rotate(-1.5deg); margin-bottom:20px; }
+  .C-h1 { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:55px; line-height:1.0; letter-spacing:-.025em; margin:0 0 20px; }
+  .C-h1 span { color:#1F7A77; }
+  .C-lede { font-size:17.5px; line-height:1.55; color:#52605C; max-width:430px; margin:0 0 28px; }
+  .C-cta { display:flex; gap:12px; }
+  .C-cta2 { font-size:15px; font-weight:700; color:#1C2422; border:2px solid #1C2422; padding:10px 18px; border-radius:8px; background:transparent; }
+  .C-card-stack { position:relative; height:340px; }
+  .C-photo { position:absolute; inset:0; border-radius:10px; overflow:hidden; border:1px solid #E2DACB; color:#8AA09C; background:#ECE6DA; transform:rotate(1.5deg); box-shadow:0 8px 24px rgba(0,0,0,.08); }
+  .C-note { position:absolute; bottom:-14px; left:-14px; background:#fff; border:1px solid #E2DACB; border-radius:8px; padding:12px 14px; width:200px; transform:rotate(-2deg); box-shadow:0 8px 20px rgba(0,0,0,.08); }
+  .C-stats { display:flex; gap:16px; padding:8px 40px 4px; }
+  .C-stat { flex:1; background:#fff; border:1px solid #E2DACB; border-radius:10px; padding:20px 22px; }
+  .C-statnum { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:34px; letter-spacing:-.02em; color:#1F7A77; }
+  .C-statlbl { font-size:13px; color:#52605C; margin-top:2px; }
+
+  /* ---- card component samples (shared shell, per-direction skin) ---- */
+  .comp-wrap { padding:34px 40px 44px; }
+  .comp-label { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#9A8C7A; margin-bottom:16px; }
+  .comp-row { display:flex; gap:20px; align-items:stretch; }
+  .tcard { flex:1; }
+
+  /* A card */
+  .A-tcard { background:#fff; border:1px solid #E7DFD3; border-radius:12px; padding:22px; }
+  .A-tname { font-family:'Fraunces',serif; font-weight:600; font-size:21px; margin:0 0 2px; }
+  .A-tdept { font-size:13px; color:#8C7E6E; margin:0 0 16px; }
+  .A-score { display:flex; align-items:baseline; gap:8px; margin-bottom:14px; }
+  .A-scorenum { font-family:'Fraunces',serif; font-weight:600; font-size:30px; }
+  .A-bar { height:7px; background:#EFE7DA; border-radius:99px; overflow:hidden; margin-bottom:14px; }
+  .A-bar i { display:block; height:100%; background:var(--aA,#C2603F); border-radius:99px; }
+  .A-meta { display:flex; justify-content:space-between; font-size:13px; color:#5C5249; border-top:1px solid #EFE7DA; padding-top:12px; }
+  .A-meta b { color:#1F1B17; }
+  .A-chip { display:inline-block; font-size:12px; font-weight:600; color:#2F6B4F; background:#EAF1EC; padding:3px 9px; border-radius:99px; }
+
+  /* B card */
+  .B-tcard { background:#fff; border:1px solid #E6E8E2; border-radius:10px; padding:22px; }
+  .B-tname { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; margin:0 0 2px; }
+  .B-tdept { font-size:13px; color:#7C887F; margin:0 0 16px; }
+  .B-scorebadge { display:inline-flex; align-items:baseline; gap:3px; background:#2F6B4F; color:#fff; padding:6px 12px; border-radius:8px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; margin-bottom:14px; }
+  .B-stars { color:#D9A52B; font-size:17px; letter-spacing:2px; margin-bottom:12px; }
+  .B-stars span { color:#E2E5DF; }
+  .B-meta { display:flex; justify-content:space-between; font-size:13px; color:#4A5650; border-top:1px solid #EEF0EB; padding-top:12px; }
+  .B-meta b { color:#16201A; }
+
+  /* C card */
+  .C-tcard { background:#fff; border:1px solid #E2DACB; border-radius:10px; padding:22px; position:relative; }
+  .C-pin { position:absolute; top:-7px; left:24px; width:14px; height:14px; border-radius:50%; background:#E0892F; box-shadow:0 2px 4px rgba(0,0,0,.18); }
+  .C-tname { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:20px; margin:0 0 2px; }
+  .C-tdept { font-size:13px; color:#7A857F; margin:0 0 16px; }
+  .C-dots { display:flex; gap:5px; margin-bottom:6px; }
+  .C-dots i { width:13px; height:13px; border-radius:50%; background:#1F7A77; }
+  .C-dots i.off { background:#E2DACB; }
+  .C-scoretxt { font-family:'JetBrains Mono',monospace; font-size:13px; color:#52605C; margin-bottom:14px; }
+  .C-meta { display:flex; justify-content:space-between; font-size:13px; color:#52605C; border-top:1px dashed #E2DACB; padding-top:12px; }
+  .C-meta b { color:#1C2422; }
+  .C-tag { display:inline-block; font-size:11.5px; font-weight:700; color:#1F7A77; background:#E3F0EF; padding:3px 9px; border-radius:5px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+
+<script type="text/babel">
+const { useState } = React;
+
+const htmlA = `
+  <div class="A">
+    <div class="A-nav">
+      <div class="A-brand"><span class="A-mark">U</span>UniPal</div>
+      <div class="A-navlinks"><span>Home</span><span>Teachers</span><span>Courses</span><span>Mentorship</span><span>FAQ</span></div>
+      <div class="A-auth"><span class="A-ghost">Log in</span><button class="A-btn">Sign up</button></div>
+    </div>
+    <div class="A-hero">
+      <div>
+        <div class="A-eyebrow">By students, for students · FAST-NUCES</div>
+        <h1 class="A-h1">University life,<br>made <em>a little easier.</em></h1>
+        <p class="A-lede">Honest professor and course reviews, mentors from your own field, and a community that actually answers your questions.</p>
+        <div class="A-cta"><button class="A-btn" style="padding:12px 22px;font-size:15px;">Get started</button><button class="A-cta2">Browse reviews</button></div>
+      </div>
+      <div class="A-photo ph">campus photo</div>
+    </div>
+    <div class="A-stats">
+      <div class="A-stat"><div class="A-statnum">150+</div><div class="A-statlbl">Honest reviews</div></div>
+      <div class="A-stat"><div class="A-statnum">250+</div><div class="A-statlbl">Active mentors</div></div>
+      <div class="A-stat"><div class="A-statnum">35,000+</div><div class="A-statlbl">Students helped</div></div>
+    </div>
+    <div class="comp-wrap">
+      <div class="comp-label">Teacher card · buttons · input</div>
+      <div class="comp-row">
+        <div class="tcard A-tcard">
+          <h3 class="A-tname">Dr. Ayesha Khan</h3>
+          <p class="A-tdept">Computer Science</p>
+          <div class="A-score"><span class="A-scorenum">4.6</span><span style="font-size:13px;color:#8C7E6E;">/ 5 overall</span></div>
+          <div class="A-bar"><i style="width:92%"></i></div>
+          <div class="A-meta"><span>Rated by <b>48 students</b></span><span class="A-chip">86% recommend</span></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
+          <input placeholder="Search for a professor…" style="font-family:Inter;font-size:14.5px;padding:12px 16px;border:1px solid #D8CDBE;border-radius:8px;background:#fff;outline:none;" />
+          <div style="display:flex;gap:12px;"><button class="A-btn">Primary</button><button class="A-cta2">Secondary</button><span class="A-ghost" style="align-self:center;">Ghost</span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#9A8C7A;margin-top:auto;line-height:1.7;">FRAUNCES · INTER · JETBRAINS MONO<br>ACCENT #C2603F · BG #FAF7F2 · INK #1F1B17</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+const htmlB = `
+  <div class="B">
+    <div class="B-nav">
+      <div class="B-brand"><span class="B-mark">U</span>UniPal</div>
+      <div class="B-navlinks"><span>Home</span><span>Teachers</span><span>Courses</span><span>Mentorship</span><span>FAQ</span></div>
+      <div class="B-auth"><span class="B-ghost">Log in</span><button class="B-btn">Sign up</button></div>
+    </div>
+    <div class="B-hero">
+      <div>
+        <div class="B-eyebrow">★ Trusted by 35,000+ students</div>
+        <h1 class="B-h1">Choose your courses <span>with confidence.</span></h1>
+        <p class="B-lede">Real reviews from students who took the class. Find mentors in your field, borrow books, and skip the guesswork.</p>
+        <div class="B-cta"><button class="B-btn" style="padding:12px 22px;font-size:15px;">Get started</button><button class="B-cta2">See how it works</button></div>
+      </div>
+      <div class="B-photo ph">campus photo</div>
+    </div>
+    <div class="B-stats">
+      <div class="B-stat"><div class="B-statnum">150+</div><div class="B-statlbl">Honest reviews</div></div>
+      <div class="B-stat"><div class="B-statnum">250+</div><div class="B-statlbl">Active mentors</div></div>
+      <div class="B-stat"><div class="B-statnum">35,000+</div><div class="B-statlbl">Students helped</div></div>
+    </div>
+    <div class="comp-wrap">
+      <div class="comp-label" style="color:#7C887F;">Teacher card · buttons · input</div>
+      <div class="comp-row">
+        <div class="tcard B-tcard">
+          <h3 class="B-tname">Dr. Ayesha Khan</h3>
+          <p class="B-tdept">Computer Science</p>
+          <div class="B-scorebadge">4.6<span style="font-size:12px;font-weight:500;">/5</span></div>
+          <div class="B-stars">★★★★<span>★</span></div>
+          <div class="B-meta"><span>Rated by <b>48 students</b></span><span><b style="color:#2F6B4F;">86%</b> recommend</span></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
+          <input placeholder="Search for a professor…" style="font-family:Inter;font-size:14.5px;padding:12px 16px;border:1px solid #D3D9D2;border-radius:6px;background:#fff;outline:none;" />
+          <div style="display:flex;gap:12px;"><button class="B-btn">Primary</button><button class="B-cta2">Secondary</button><span class="B-ghost" style="align-self:center;">Ghost</span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7C887F;margin-top:auto;line-height:1.7;">SPACE GROTESK · INTER · JETBRAINS MONO<br>ACCENT #2F6B4F · BG #FBFAF7 · INK #16201A</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+const htmlC = `
+  <div class="C">
+    <div class="C-nav">
+      <div class="C-brand"><span class="C-mark">U</span>UniPal</div>
+      <div class="C-navlinks"><span>Home</span><span>Teachers</span><span>Courses</span><span>Mentorship</span><span>FAQ</span></div>
+      <div class="C-auth"><span class="C-ghost">Log in</span><button class="C-btn">Sign up</button></div>
+    </div>
+    <div class="C-hero">
+      <div>
+        <div class="C-tape">the student notice board</div>
+        <h1 class="C-h1">Ask seniors.<br>Rate profs.<br><span>Pass it on.</span></h1>
+        <p class="C-lede">UniPal is the bulletin board for FAST-NUCES — honest reviews, mentors, free books, and answers from people who've been there.</p>
+        <div class="C-cta"><button class="C-btn" style="padding:12px 22px;font-size:15px;">Get started</button><button class="C-cta2">Pin a question</button></div>
+      </div>
+      <div class="C-card-stack">
+        <div class="C-photo ph">campus photo</div>
+        <div class="C-note"><div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:14px;margin-bottom:3px;">250+ mentors</div><div style="font-size:12px;color:#52605C;">ready to help juniors</div></div>
+      </div>
+    </div>
+    <div class="C-stats">
+      <div class="C-stat"><div class="C-statnum">150+</div><div class="C-statlbl">Honest reviews</div></div>
+      <div class="C-stat"><div class="C-statnum">250+</div><div class="C-statlbl">Active mentors</div></div>
+      <div class="C-stat"><div class="C-statnum">35,000+</div><div class="C-statlbl">Students helped</div></div>
+    </div>
+    <div class="comp-wrap">
+      <div class="comp-label">Teacher card · buttons · input</div>
+      <div class="comp-row">
+        <div class="tcard C-tcard">
+          <span class="C-pin"></span>
+          <h3 class="C-tname">Dr. Ayesha Khan</h3>
+          <p class="C-tdept">Computer Science</p>
+          <div class="C-dots"><i></i><i></i><i></i><i></i><i class="off"></i></div>
+          <div class="C-scoretxt">4.6 / 5.0 overall</div>
+          <div class="C-meta"><span>Rated by <b>48 students</b></span><span class="C-tag">86% recommend</span></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:14px;">
+          <input placeholder="Search for a professor…" style="font-family:Inter;font-size:14.5px;padding:12px 16px;border:1px solid #E2DACB;border-radius:8px;background:#fff;outline:none;" />
+          <div style="display:flex;gap:12px;"><button class="C-btn">Primary</button><button class="C-cta2">Secondary</button><span class="C-ghost" style="align-self:center;">Ghost</span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8A8275;margin-top:auto;line-height:1.7;">BRICOLAGE GROTESQUE · INTER · MONO<br>ACCENT #1F7A77 + #E0892F · BG #F6F2EA</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+function Board({ html }) {
+  return <div style={{width:'100%',height:'100%'}} dangerouslySetInnerHTML={{__html: html}} />;
+}
+
+function recolorA(hex) {
+  return htmlA
+    .split('<div class="A">').join('<div class="A" style="--aA:' + hex + '">')
+    .split('#C2603F · BG').join(hex.toUpperCase() + ' · BG');
+}
+const aPine  = recolorA('#2E6A4E');
+const aTeal  = recolorA('#1E7E78');
+const aSlate = recolorA('#3C5A86');
+const aOchre = recolorA('#A8762A');
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="recolor" title="The Ledger — accent options" subtitle="Same editorial layout you liked, different accent. All earthy, none Claude-ish. Pick one (or name another hue) and I'll build the full prototype on it.">
+        <DCArtboard id="r-pine" label="Pine green · #2E6A4E" width={1180} height={920}><Board html={aPine} /></DCArtboard>
+        <DCArtboard id="r-teal" label="Deep teal · #1E7E78" width={1180} height={920}><Board html={aTeal} /></DCArtboard>
+        <DCArtboard id="r-slate" label="Slate blue · #3C5A86" width={1180} height={920}><Board html={aSlate} /></DCArtboard>
+        <DCArtboard id="r-ochre" label="Burnt ochre · #A8762A" width={1180} height={920}><Board html={aOchre} /></DCArtboard>
+        <DCArtboard id="r-terra" label="Terracotta (original, for reference) · #C2603F" width={1180} height={920}><Board html={htmlA} /></DCArtboard>
+      </DCSection>
+      <DCSection id="dirs" title="UniPal — three visual directions" subtitle="Same content, three systems. Each obeys the brief: warm, student-made, no AI-slop. Tell me which to build out (or mix — e.g. 'B's color, A's serif').">
+        <DCArtboard id="A" label="A · The Ledger — terracotta editorial (Fraunces + Inter)" width={1180} height={920}><Board html={htmlA} /></DCArtboard>
+        <DCArtboard id="B" label="B · Campus — forest green, crisp academic (Space Grotesk + Inter)" width={1180} height={900}><Board html={htmlB} /></DCArtboard>
+        <DCArtboard id="C" label="C · Bulletin — teal + amber, community board (Bricolage + Inter)" width={1180} height={920}><Board html={htmlC} /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
