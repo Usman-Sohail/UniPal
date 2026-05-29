@@ -4,13 +4,13 @@ const prisma = require('../lib/prisma');
 async function main() {
   const reviewCount = await prisma.teacherReview.count();
   if (reviewCount > 0) {
-    console.log('Database already fully seeded — skipping.');
+    console.log('Database already fully seeded , skipping.');
     return;
   }
 
   const hash = (pw) => bcrypt.hash(pw, 10);
 
-  // ── Users — upsert so re-runs are safe ────────────────────────────────────
+  // ── Users , upsert so re-runs are safe ────────────────────────────────────
   const [ali, sara, usman] = await Promise.all([
     prisma.user.upsert({
       where: { email: 'ali@student.unipal.dev' },
@@ -43,7 +43,7 @@ async function main() {
 
   console.log('Seeded users:', [ali.email, sara.email, usman.email]);
 
-  // ── Mentors — upsert so re-runs are safe ──────────────────────────────────
+  // ── Mentors , upsert so re-runs are safe ──────────────────────────────────
   await Promise.all([
     prisma.mentor.upsert({
       where: { email: 'fatima@mentor.unipal.dev' },
@@ -139,7 +139,7 @@ async function main() {
   // ── Teacher Reviews ────────────────────────────────────────────────────────
   const teacherReviews = await prisma.teacherReview.createMany({
     data: [
-      // Dr. Ammar Waheed — 3 reviews
+      // Dr. Ammar Waheed , 3 reviews
       {
         userId: ali.id,
         teacherName: 'Dr. Ammar Waheed',
@@ -189,7 +189,7 @@ async function main() {
         takeAgain: 'yes',
       },
 
-      // Prof. Nadia Hussain — 2 reviews
+      // Prof. Nadia Hussain , 2 reviews
       {
         userId: ali.id,
         teacherName: 'Prof. Nadia Hussain',
@@ -223,7 +223,7 @@ async function main() {
         takeAgain: 'no',
       },
 
-      // Dr. Zubair Khan — 2 reviews
+      // Dr. Zubair Khan , 2 reviews
       {
         userId: sara.id,
         teacherName: 'Dr. Zubair Khan',
@@ -264,7 +264,7 @@ async function main() {
   // ── Course Reviews ─────────────────────────────────────────────────────────
   const courseReviews = await prisma.courseReview.createMany({
     data: [
-      // Data Structures — 2 reviews
+      // Data Structures , 2 reviews
       {
         userId: ali.id,
         courseName: 'Data Structures',
@@ -277,7 +277,7 @@ async function main() {
         realLifeRelevance: true,
         recommendation: true,
         generalReview:
-          'Foundational course that every CS student needs. The assignments are well-designed — you actually implement the structures, not just study them.',
+          'Foundational course that every CS student needs. The assignments are well-designed , you actually implement the structures, not just study them.',
         pros: ['Excellent assignments', 'Strong theory foundation', 'Directly interview-relevant'],
         cons: ['Midterm weighting is too high', 'Labs need updated tooling'],
         semesterOffered: 'Fall',
@@ -308,7 +308,7 @@ async function main() {
         tags: ['Core', 'DSA'],
       },
 
-      // Database Systems — 2 reviews
+      // Database Systems , 2 reviews
       {
         userId: usman.id,
         courseName: 'Database Systems',
@@ -344,7 +344,7 @@ async function main() {
         generalReview:
           'Best structured course in the program. The final project (build a full schema + query workload) is excellent.',
         pros: ['Great final project', 'Clear grading rubric', 'Useful theory-to-practice balance'],
-        cons: ['Slides could be updated — some examples use deprecated syntax'],
+        cons: ['Slides could be updated , some examples use deprecated syntax'],
         semesterOffered: 'Spring',
         creditHours: 3,
         prerequisites: ['Data Structures'],
@@ -352,7 +352,7 @@ async function main() {
         tags: ['Core', 'SQL'],
       },
 
-      // Software Engineering — 1 review
+      // Software Engineering , 1 review
       {
         userId: sara.id,
         courseName: 'Software Engineering',
@@ -365,7 +365,7 @@ async function main() {
         realLifeRelevance: false,
         recommendation: false,
         generalReview:
-          'More about writing documents than building software. The theory is outdated — Waterfall is not how anyone works. Agile section is surface level.',
+          'More about writing documents than building software. The theory is outdated , Waterfall is not how anyone works. Agile section is surface level.',
         pros: ['Group project teaches coordination', 'Light workload'],
         cons: ['Outdated curriculum', 'Heavy on UML diagrams', 'Minimal coding'],
         semesterOffered: 'Spring',
@@ -436,6 +436,45 @@ async function main() {
   });
 
   console.log(`Seeded ${donations.count} book donations`);
+
+  // ── Mentorship Requests ───────────────────────────────────────────────────
+  const [fatima, bilal, hina] = await Promise.all([
+    prisma.mentor.findUnique({ where: { email: 'fatima@mentor.unipal.dev' } }),
+    prisma.mentor.findUnique({ where: { email: 'bilal@mentor.unipal.dev' } }),
+    prisma.mentor.findUnique({ where: { email: 'hina@mentor.unipal.dev' } }),
+  ]);
+
+  const mentorshipRequests = await prisma.mentorshipRequest.createMany({
+    skipDuplicates: true,
+    data: [
+      {
+        studentId: ali.id,
+        mentorId: fatima.id,
+        status: 'accepted',
+        message: "Hi Fatima, I'm preparing for SWE interviews and would love guidance on system design and DSA. I have a semester left and want to make the most of it.",
+      },
+      {
+        studentId: sara.id,
+        mentorId: bilal.id,
+        status: 'pending',
+        message: "Hey Bilal, I'm working on an ML project for my FYP and struggling with getting the model to generalize. Would really appreciate your input.",
+      },
+      {
+        studentId: usman.id,
+        mentorId: hina.id,
+        status: 'pending',
+        message: "I'm interested in transitioning to product management after graduation. Would love to understand what the day-to-day looks like and how to prepare.",
+      },
+      {
+        studentId: usman.id,
+        mentorId: fatima.id,
+        status: 'rejected',
+        message: 'Looking for guidance on full-stack development and how to land my first job.',
+      },
+    ],
+  });
+
+  console.log(`Seeded ${mentorshipRequests.count} mentorship requests`);
   console.log('\nSeed complete.');
   console.log('Login credentials (password: password123):');
   console.log('  Students:', [ali.email, sara.email, usman.email].join(', '));

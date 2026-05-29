@@ -1,14 +1,14 @@
-/* App — router, public shell (navbar+footer), FAQ, and the prototype jump-menu. */
+/* App , router, public shell (navbar+footer), FAQ, and the prototype jump-menu. */
 
 const { useState: useS } = React;
 
 /* simple FAQ accordion (navbar links here) */
 function FAQ() {
   const qa = [
-    ["Is UniPal free?", "Yes — completely free for students and mentors. It's a student project, not a business."],
+    ["Is UniPal free?", "Yes , completely free for students and mentors. It's a student project, not a business."],
     ["Are reviews anonymous?", "Your reviews show your program and year, but never your name. Mentors only see your name once you connect."],
     ["Who can become a mentor?", "Final-year students and working professionals. Sign up as a mentor and fill out your profile to get listed."],
-    ["How does the book exchange work?", "List a textbook you're done with, or browse what others have donated. You arrange pickup directly — no fees."],
+    ["How does the book exchange work?", "List a textbook you're done with, or browse what others have donated. You arrange pickup directly , no fees."],
     ["Is this affiliated with FAST-NUCES?", "No. UniPal is built by students, for students. It's independent and community-run."],
   ];
   const [open, setOpen] = useS(0);
@@ -34,7 +34,7 @@ function FAQ() {
   );
 }
 
-/* prototype jump-menu — reviewer affordance, clearly scaffolding */
+/* prototype jump-menu , reviewer affordance, clearly scaffolding */
 const SCREENS = [
   ["Marketing", [["Landing", "home"], ["Design system", "designsystem"], ["FAQ", "faq"]]],
   ["Reviews", [["Teacher list", "teachers"], ["Teacher detail", "teacherDetail"], ["Review form", "addReview"], ["Course list", "courses"], ["Course detail", "courseDetail"]]],

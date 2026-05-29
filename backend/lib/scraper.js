@@ -29,7 +29,7 @@ const PAGE_ROUTES = [
                'requirement', 'undergraduate', 'criteria', 'deadline'],
   },
   {
-    // Fee structure is JS-rendered — use full URL
+    // Fee structure is JS-rendered , use full URL
     url: 'http://www.nu.edu.pk/Admissions/FeeStructure',
     keywords: ['fee', 'credit hour', 'tuition', 'per hour', 'charges', 'cost',
                'how much', 'price', 'payment'],
@@ -98,7 +98,7 @@ async function fetchStatic(url) {
   }
 }
 
-// Puppeteer for JS-rendered pages — returns plain text directly, skips cheerio
+// Puppeteer for JS-rendered pages , returns plain text directly, skips cheerio
 async function fetchWithBrowser(url) {
   let browser;
   try {

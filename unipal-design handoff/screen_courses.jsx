@@ -1,4 +1,4 @@
-/* Courses — list + detail. */
+/* Courses , list + detail. */
 
 function CourseCard({ c, go }) {
   return (
@@ -39,7 +39,7 @@ function CourseList({ go }) {
         <div>
           <div className="eyebrow" style={{ marginBottom: 10 }}>Course reviews</div>
           <h1 className="display" style={{ fontSize: 36 }}>Choose your courses</h1>
-          <p className="muted" style={{ fontSize: 15, marginTop: 6 }}>Difficulty, workload and materials — straight from students who took it.</p>
+          <p className="muted" style={{ fontSize: 15, marginTop: 6 }}>Difficulty, workload and materials , straight from students who took it.</p>
         </div>
         <button className="btn" onClick={() => go("addReviewCourse")}><Icon name="plus" size={16} /> Add a review</button>
       </div>

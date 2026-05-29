@@ -1,4 +1,4 @@
-/* Teachers — list (cards with bar rating) + detail (7 dimensions). */
+/* Teachers , list (cards with bar rating) + detail (7 dimensions). */
 
 function TeacherCard({ t, go }) {
   return (
@@ -56,7 +56,7 @@ function TeacherList({ go }) {
           {list.map((t) => <TeacherCard key={t.id} t={t} go={go} />)}
         </div>
       ) : (
-        <EmptyState title={`No professors match "${q}"`} sub="Try a name or department — or add the first review for them." />
+        <EmptyState title={`No professors match "${q}"`} sub="Try a name or department , or add the first review for them." />
       )}
     </main>
   );

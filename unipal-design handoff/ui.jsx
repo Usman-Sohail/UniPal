@@ -1,4 +1,4 @@
-/* UniPal shared UI — icons, logo, navbar, footer, rating + state primitives.
+/* UniPal shared UI , icons, logo, navbar, footer, rating + state primitives.
    Exports to window for use across screen files. */
 
 const { useState, useEffect, useRef } = React;
@@ -135,7 +135,7 @@ function Footer({ go }) {
         <div>
           <Logo light />
           <p style={{ marginTop: 16, fontSize: 14.5, lineHeight: 1.6, color: "#B3A998", maxWidth: 300 }}>
-            A peer community for FAST-NUCES students. Honest reviews, real mentors, free books — made by students, for students.
+            A peer community for FAST-NUCES students. Honest reviews, real mentors, free books , made by students, for students.
           </p>
         </div>
         <div>
@@ -153,7 +153,7 @@ function Footer({ go }) {
       </div>
       <div style={{ borderTop: "1px solid rgba(255,255,255,.08)" }}>
         <div className="wrap" style={{ padding: "18px 28px", display: "flex", justifyContent: "space-between", fontSize: 12.5, color: "#8A8170" }}>
-          <span>© 2026 UniPal — a student project</span>
+          <span>© 2026 UniPal , a student project</span>
           <span style={{ fontFamily: "var(--font-mono)" }}>Made in Lahore</span>
         </div>
       </div>

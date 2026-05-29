@@ -1,4 +1,4 @@
-/* UniPal mock data — realistic FAST-NUCES content for the prototype. */
+/* UniPal mock data , realistic FAST-NUCES content for the prototype. */
 
 const TEACHERS = [
   { id: 1, name: "Dr. Ayesha Khan",   dept: "Computer Science",  rating: 4.6, reviews: 48, recommend: 86, takeAgain: 90,

@@ -21,7 +21,7 @@ const AboutUs = () => (
             UniPal started from a simple frustration: every FAST-NUCES student had opinions
             about professors and courses, but none of it was written down anywhere useful.
             Which teacher gives fair marks? Which course is actually difficult? Who can mentor
-            you into your first job? The answers existed — spread across WhatsApp groups, senior
+            you into your first job? The answers existed , spread across WhatsApp groups, senior
             conversations, and word of mouth. We wanted to put them in one place.
           </p>
         </section>
@@ -30,7 +30,7 @@ const AboutUs = () => (
           <h2 className="font-display font-semibold text-[20px] text-ink mb-3">What UniPal does</h2>
           <p>
             UniPal lets FAST-NUCES Lahore students rate professors across teaching quality,
-            marking style, and clarity — the things that actually affect your GPA. It lets you
+            marking style, and clarity , the things that actually affect your GPA. It lets you
             review courses for difficulty, workload, and whether they matter in the real world.
             It connects you with mentors working in your field. And it helps pass on textbooks
             you no longer need to students who do.

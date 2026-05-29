@@ -1,4 +1,4 @@
-/* Student Dashboard — Tailwind-equivalent rewrite of the MUI version.
+/* Student Dashboard , Tailwind-equivalent rewrite of the MUI version.
    Light sidebar (no purple gradient), collapsible on mobile. Internal view state. */
 
 function DashNav({ view, setView, onLogout, items }) {
@@ -133,7 +133,7 @@ function DashDonate() {
   return (
     <div style={{ maxWidth: 620 }}>
       <h1 className="display" style={{ fontSize: 30, marginBottom: 4 }}>Donate a book</h1>
-      <p className="muted" style={{ marginBottom: 26 }}>List a textbook for another student to pick up — free.</p>
+      <p className="muted" style={{ marginBottom: 26 }}>List a textbook for another student to pick up , free.</p>
       <div className="card pad" style={{ padding: 26 }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }} className="donate-grid">
           <div className="field" style={{ gridColumn: "1 / -1" }}><label>Book title</label><input className="input" placeholder="Introduction to Algorithms" /></div>

@@ -1,6 +1,6 @@
 # UniPal
 
-A university student companion platform that consolidates peer-driven academic knowledge sharing. Students rate professors and courses with multi-axis scoring, browse mentors, exchange textbooks, and participate in discussions — all in one place.
+A university student companion platform that consolidates peer-driven academic knowledge sharing. Students rate professors and courses with multi-axis scoring, browse mentors, exchange textbooks, and participate in discussions , all in one place.
 
 > Screenshots and live demo coming soon.
 
@@ -155,7 +155,7 @@ Frontend: `http://localhost:5173` · Backend: `http://localhost:8000`
 
 ## Challenges
 
-**Service layer as migration firewall:** the MongoDB to Postgres migration is structured so routes, controllers, middleware, and validators are untouched across all six phases. Only the services layer swaps — one domain at a time, with both databases live in parallel until Mongoose is removed in the final phase. Each phase is independently testable and rollback-safe without cross-domain coordination.
+**Service layer as migration firewall:** the MongoDB to Postgres migration is structured so routes, controllers, middleware, and validators are untouched across all six phases. Only the services layer swaps , one domain at a time, with both databases live in parallel until Mongoose is removed in the final phase. Each phase is independently testable and rollback-safe without cross-domain coordination.
 
 **UUID over cuid:** the original plan used `cuid()` strings. We went with `uuid()` and `@db.Uuid` (native Postgres 16-byte binary vs a 25-char string) for index efficiency and direct alignment with Supabase Auth's UUID-based user records. That matters for Google OAuth: Supabase user IDs map 1:1 to application user IDs without a lookup join.
 

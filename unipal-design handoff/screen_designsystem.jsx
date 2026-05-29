@@ -1,4 +1,4 @@
-/* Design System spec — the token/handoff sheet. */
+/* Design System spec , the token/handoff sheet. */
 
 function Swatch({ name, varName, hex, dark }) {
   return (
@@ -22,7 +22,7 @@ function Spec({ title, children, mono }) {
 }
 
 function DesignSystem({ go }) {
-  const tw = `// tailwind.config.js — UniPal "The Ledger"
+  const tw = `// tailwind.config.js , UniPal "The Ledger"
 export default {
   theme: {
     extend: {
@@ -45,7 +45,7 @@ export default {
   },
 }
 
-// index.html  — Google Fonts
+// index.html  , Google Fonts
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">`;
 
   return (
@@ -54,7 +54,7 @@ export default {
         <div className="eyebrow" style={{ marginBottom: 12 }}>Design system · handoff</div>
         <h1 className="display" style={{ fontSize: 40, lineHeight: 1.05 }}>The Ledger</h1>
         <p className="muted" style={{ fontSize: 16, marginTop: 10, maxWidth: 560 }}>
-          One typeface pairing, one accent, one button / card / input — applied across every screen. Editorial, warm, student-made. These are the tokens your team ports into Tailwind.
+          One typeface pairing, one accent, one button / card / input , applied across every screen. Editorial, warm, student-made. These are the tokens your team ports into Tailwind.
         </p>
       </div>
 
@@ -77,11 +77,11 @@ export default {
         <div className="card pad" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 16, borderBottom: "1px solid var(--line-2)", paddingBottom: 14 }}>
             <span className="display" style={{ fontSize: 44 }}>Aa</span>
-            <div><div style={{ fontWeight: 600 }}>Fraunces</div><div className="muted" style={{ fontSize: 13 }}>Display / headings — warm editorial serif</div></div>
+            <div><div style={{ fontWeight: 600 }}>Fraunces</div><div className="muted" style={{ fontSize: 13 }}>Display / headings , warm editorial serif</div></div>
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 16, borderBottom: "1px solid var(--line-2)", paddingBottom: 14 }}>
             <span style={{ fontSize: 40, fontWeight: 600 }}>Aa</span>
-            <div><div style={{ fontWeight: 600 }}>Inter</div><div className="muted" style={{ fontSize: 13 }}>Body & UI — readable grotesque, 16px base</div></div>
+            <div><div style={{ fontWeight: 600 }}>Inter</div><div className="muted" style={{ fontSize: 13 }}>Body & UI , readable grotesque, 16px base</div></div>
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
             <span style={{ fontFamily: "var(--font-mono)", fontSize: 34 }}>Aa</span>
@@ -92,7 +92,7 @@ export default {
           <div className="display" style={{ fontSize: 44, lineHeight: 1.05 }}>Display 44 / Fraunces</div>
           <div className="display" style={{ fontSize: 30, marginTop: 10 }}>Heading 30 / Fraunces</div>
           <div style={{ fontSize: 18, fontWeight: 600, marginTop: 12 }}>Subhead 18 / Inter 600</div>
-          <div style={{ fontSize: 16, marginTop: 8, color: "var(--ink-2)", maxWidth: 560 }}>Body 16 / Inter 400 — long-form copy stays comfortable to read at this size with 1.5 line-height.</div>
+          <div style={{ fontSize: 16, marginTop: 8, color: "var(--ink-2)", maxWidth: 560 }}>Body 16 / Inter 400 , long-form copy stays comfortable to read at this size with 1.5 line-height.</div>
           <div className="eyebrow" style={{ marginTop: 12 }}>Eyebrow 12 / Mono uppercase</div>
         </div>
       </Spec>
@@ -121,7 +121,7 @@ export default {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 18 }} className="ds-grid2">
           <div className="card card-link pad">
             <h3 className="display" style={{ fontSize: 19, marginBottom: 4 }}>Card</h3>
-            <p className="muted" style={{ fontSize: 14 }}>Flat, hairline border, micro-shadow. Hover lifts the border to accent — no scale.</p>
+            <p className="muted" style={{ fontSize: 14 }}>Flat, hairline border, micro-shadow. Hover lifts the border to accent , no scale.</p>
           </div>
           <div className="card pad" style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div style={{ display: "flex", gap: 7, flexWrap: "wrap" }}>

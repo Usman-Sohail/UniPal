@@ -59,7 +59,7 @@ const Signup = () => {
         </p>
       </div>
 
-      {/* Right panel — form */}
+      {/* Right panel , form */}
       <div className="flex items-center justify-center bg-bg px-7 py-12">
         <div className="w-full max-w-[380px]">
           <h1 className="font-display font-semibold text-[30px] text-ink mb-1">

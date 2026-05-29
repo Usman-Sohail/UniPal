@@ -1,7 +1,7 @@
 /* ============================================================
-   UniPal — Design System "The Ledger"
+   UniPal , Design System "The Ledger"
    Editorial · warm off-white · slate-blue accent · Fraunces + Inter
-   One button, one card, one input — applied everywhere.
+   One button, one card, one input , applied everywhere.
    Port these to tailwind.config.js (see Design System screen).
    ============================================================ */
 
@@ -16,7 +16,7 @@
   --line:      #E7DFD3;   /* default border */
   --line-2:    #EFE7DA;   /* hairline */
 
-  --accent:        #3C5A86;  /* slate blue — the one accent */
+  --accent:        #3C5A86;  /* slate blue , the one accent */
   --accent-ink:    #2E466B;  /* hover / pressed */
   --accent-soft:   #ECF0F7;  /* tinted fill (chips, eyebrow) */
   --accent-line:   #CFD9E9;  /* tinted border */
@@ -56,7 +56,7 @@ a { color: inherit; text-decoration: none; }
 button { font-family: inherit; cursor: pointer; }
 img { display: block; max-width: 100%; }
 
-/* keyboard accessibility — consistent focus ring everywhere */
+/* keyboard accessibility , consistent focus ring everywhere */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
 /* ---------- layout ---------- */
@@ -107,7 +107,7 @@ img { display: block; max-width: 100%; }
 .input-search .input { padding-left: 42px; }
 .input-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
 
-/* ---------- card (one card style — flat, hairline border, tiny shadow) ---------- */
+/* ---------- card (one card style , flat, hairline border, tiny shadow) ---------- */
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
   box-shadow: var(--sh-sm);
@@ -117,7 +117,7 @@ img { display: block; max-width: 100%; }
 .card-link:hover { border-color: var(--accent-line); box-shadow: var(--sh); }
 
 /* ---------- tags & chips ---------- */
-.tag {  /* skill / topic tag — bordered, not a gray blob */
+.tag {  /* skill / topic tag , bordered, not a gray blob */
   display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 500;
   color: var(--ink-2); background: var(--surface); border: 1px solid var(--line);
   padding: 4px 10px; border-radius: 999px;

@@ -1,4 +1,4 @@
-/* Mentors — browse (filter sidebar + cards) + light profile with request modal. */
+/* Mentors , browse (filter sidebar + cards) + light profile with request modal. */
 
 function MentorCard({ m, go }) {
   return (
@@ -95,7 +95,7 @@ function MentorProfile({ go, params }) {
       </button>
 
       <div className="card" style={{ overflow: "hidden" }}>
-        {/* light header band — no dark navy */}
+        {/* light header band , no dark navy */}
         <div style={{ height: 96, background: "var(--accent-soft)", borderBottom: "1px solid var(--accent-line)" }} />
         <div style={{ padding: "0 28px 28px" }}>
           <div style={{ display: "flex", alignItems: "flex-end", gap: 20, marginTop: -42, flexWrap: "wrap" }}>

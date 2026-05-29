@@ -1,10 +1,10 @@
-/* Discussion forum — compact thread list + thread detail. Working votes & replies (in-session). */
+/* Discussion forum , compact thread list + thread detail. Working votes & replies (in-session). */
 
 const SEED_THREADS = [
   { id: 1, title: "Best resources for learning React in 2026?", author: "Alishba", year: "CS '26", when: "2 days ago",
-    tags: ["React", "Frontend"], votes: 14, body: "Starting my FYP frontend and the React ecosystem moves so fast. What's actually worth learning right now vs. what's outdated? Docs, courses, YouTube — drop your go-tos.",
+    tags: ["React", "Frontend"], votes: 14, body: "Starting my FYP frontend and the React ecosystem moves so fast. What's actually worth learning right now vs. what's outdated? Docs, courses, YouTube , drop your go-tos.",
     replies: [
-      { author: "Bilal", year: "CS '25", when: "2 days ago", votes: 8, text: "The official react.dev docs are genuinely the best starting point now — the new tutorial is excellent. Skip the 2019 Udemy courses." },
+      { author: "Bilal", year: "CS '25", when: "2 days ago", votes: 8, text: "The official react.dev docs are genuinely the best starting point now , the new tutorial is excellent. Skip the 2019 Udemy courses." },
       { author: "Sana", year: "SE '27", when: "1 day ago", votes: 3, text: "Build something small end-to-end before any course. You learn 10x faster fixing your own bugs." },
     ] },
   { id: 2, title: "How do I prep for SE internships at FAST?", author: "Hamza", year: "CS '27", when: "4 days ago",
@@ -177,7 +177,7 @@ function DiscussionForum({ go }) {
           ))}
         </div>
       ) : (
-        <EmptyState icon="message" title={`No discussions match "${q}"`} sub="Be the first — start a new post about it." />
+        <EmptyState icon="message" title={`No discussions match "${q}"`} sub="Be the first , start a new post about it." />
       )}
     </main>
   );

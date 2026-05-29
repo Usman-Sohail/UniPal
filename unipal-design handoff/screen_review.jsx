@@ -1,4 +1,4 @@
-/* Review form — replaces ugly native range sliders with a star select + segmented 1–5.
+/* Review form , replaces ugly native range sliders with a star select + segmented 1–5.
    Used for both teacher and course reviews. */
 
 function StarSelect({ value, onChange, size = 26 }) {
@@ -78,7 +78,7 @@ function ReviewForm({ go, params }) {
           <h3 className="display" style={{ fontSize: 19 }}>Overall rating</h3>
           <StarSelect value={overall} onChange={setOverall} />
         </div>
-        <p className="muted" style={{ fontSize: 13.5 }}>Then rate each part — tap the stars.</p>
+        <p className="muted" style={{ fontSize: 13.5 }}>Then rate each part , tap the stars.</p>
         <div style={{ marginTop: 8 }}>
           {dims.map((d) => <DimRate key={d} label={d} value={ratings[d] || 0} set={(v) => set(d, v)} />)}
         </div>

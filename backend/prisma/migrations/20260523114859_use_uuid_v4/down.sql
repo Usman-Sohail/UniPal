@@ -1,0 +1,8 @@
+-- Reversing a UUID type migration is destructive , all existing UUID data would be lost.
+-- To roll back, restore from a database backup taken before this migration was applied.
+--
+-- Conceptual reversal (safe only on empty tables):
+--
+-- ALTER TABLE "users" DROP CONSTRAINT "users_pkey", DROP COLUMN "id",
+--     ADD COLUMN "id" TEXT NOT NULL, ADD CONSTRAINT "users_pkey" PRIMARY KEY ("id");
+-- (repeat for mentors, teacher_reviews, course_reviews, book_donations)

@@ -4,7 +4,7 @@ const { authenticateToken } = require('../middleware/auth');
 
 const router = express.Router();
 
-// GET /getAllreviews — aggregate stats per teacher across all reviews
+// GET /getAllreviews , aggregate stats per teacher across all reviews
 router.get('/getAllreviews', async (req, res) => {
   try {
     const [grouped, takeAgainCounts] = await Promise.all([
@@ -43,7 +43,7 @@ router.get('/getAllreviews', async (req, res) => {
   }
 });
 
-// GET /getTeacherDetails/:teacherName — most recent review for a teacher
+// GET /getTeacherDetails/:teacherName , most recent review for a teacher
 router.get('/getTeacherDetails/:teacherName', async (req, res) => {
   try {
     const { teacherName } = req.params;
@@ -79,7 +79,7 @@ router.get('/getTeacherDetails/:teacherName', async (req, res) => {
   }
 });
 
-// POST /submit-review — submit a teacher review (auth required)
+// POST /submit-review , submit a teacher review (auth required)
 router.post('/submit-review', authenticateToken, async (req, res) => {
   const { teacherName, ratings, overallRating, generalRemarks, selectedTags, takeAgain } = req.body;
   const { id: userId } = req.user;

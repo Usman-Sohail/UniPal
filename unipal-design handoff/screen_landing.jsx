@@ -1,4 +1,4 @@
-/* Landing — hero + stats + ONE consolidated feature section + closing CTA.
+/* Landing , hero + stats + ONE consolidated feature section + closing CTA.
    (Original had 3 redundant feature sections; merged per brief §8.) */
 
 function Stat({ num, label }) {
@@ -71,7 +71,7 @@ function Landing({ go }) {
           <h2 className="display" style={{ fontSize: 38, lineHeight: 1.08 }}>Everything you need to navigate campus, in one place.</h2>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "44px 40px" }} className="feature-grid">
-          <Feature icon="star" title="Professor reviews" body="Real ratings across seven teaching dimensions — not just a single star." />
+          <Feature icon="star" title="Professor reviews" body="Real ratings across seven teaching dimensions , not just a single star." />
           <Feature icon="book" title="Course reviews" body="Difficulty, workload and materials, so you know before you enrol." />
           <Feature icon="users" title="Find a mentor" body="Seniors and working professionals from your own field, ready to help." />
           <Feature icon="bookmark" title="Free book exchange" body="Donate the textbooks you're done with, borrow the ones you need." />

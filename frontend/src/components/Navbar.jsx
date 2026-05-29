@@ -122,7 +122,7 @@ const Navbar = () => {
             </div>
           </nav>
 
-          {/* Auth / profile — desktop */}
+          {/* Auth / profile , desktop */}
           <div className="hidden md:flex items-center gap-2 ml-auto">
             {!isLoggedIn ? (
               <>

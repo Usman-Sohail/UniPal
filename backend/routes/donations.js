@@ -3,7 +3,7 @@ const prisma = require('../lib/prisma');
 
 const router = express.Router();
 
-// GET /DonatedBooks — all donated books with donor info
+// GET /DonatedBooks , all donated books with donor info
 router.get('/DonatedBooks', async (req, res) => {
   try {
     const books = await prisma.bookDonation.findMany({
@@ -19,7 +19,7 @@ router.get('/DonatedBooks', async (req, res) => {
   }
 });
 
-// GET /DonatedBooks/:id — single book detail
+// GET /DonatedBooks/:id , single book detail
 router.get('/DonatedBooks/:id', async (req, res) => {
   const book = await prisma.bookDonation.findUnique({ where: { id: req.params.id } });
   if (!book) {

@@ -97,7 +97,7 @@ const Dashboard = () => {
   return (
     <div className="flex min-h-screen bg-bg">
 
-      {/* Fixed sidebar — desktop */}
+      {/* Fixed sidebar , desktop */}
       <aside className="hidden md:flex flex-col w-[244px] shrink-0 bg-surface border-r border-line h-screen sticky top-0">
         <Sidebar onLogout={handleLogout} />
       </aside>

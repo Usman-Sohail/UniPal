@@ -6,7 +6,7 @@ const FAQS = [
   {
     question: "How do I register on UniPal?",
     answer:
-      "Sign up with your email address and a password. That's it — you can start browsing teacher and course reviews right away. Your profile can be filled out later.",
+      "Sign up with your email address and a password. That's it , you can start browsing teacher and course reviews right away. Your profile can be filled out later.",
   },
   {
     question: "Can I rate my professors?",

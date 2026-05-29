@@ -4,7 +4,7 @@ const { authenticateToken } = require('../middleware/auth');
 
 const router = express.Router();
 
-// GET /dashboard_data — user info + review count
+// GET /dashboard_data , user info + review count
 router.get('/dashboard_data', authenticateToken, async (req, res) => {
   try {
     const userId = req.user.id;
@@ -28,7 +28,7 @@ router.get('/dashboard_data', authenticateToken, async (req, res) => {
   }
 });
 
-// PUT /profile — update user profile
+// PUT /profile , update user profile
 router.put('/profile', authenticateToken, async (req, res) => {
   try {
     const { username, email, avatar } = req.body;
@@ -54,7 +54,7 @@ router.put('/profile', authenticateToken, async (req, res) => {
   }
 });
 
-// POST /DonateBook — donate a book (auth required)
+// POST /DonateBook , donate a book (auth required)
 router.post('/DonateBook', authenticateToken, async (req, res) => {
   try {
     const { title, author, condition, availability, EmailAddress, PhoneNumber, preferredContactMethod } = req.body;

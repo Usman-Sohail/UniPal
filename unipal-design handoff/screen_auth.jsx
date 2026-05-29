@@ -1,4 +1,4 @@
-/* Auth — login & signup, one shared card/form style, Student/Mentor role toggle. */
+/* Auth , login & signup, one shared card/form style, Student/Mentor role toggle. */
 
 function Seg({ value, set, options }) {
   return (
@@ -33,7 +33,7 @@ function Auth({ go, params }) {
         </div>
         <div>
           <p className="display" style={{ fontSize: 32, lineHeight: 1.18, fontWeight: 500 }}>
-            “The seniors I never had — finally in one place.”
+            “The seniors I never had , finally in one place.”
           </p>
           <p style={{ marginTop: 20, fontSize: 14.5, color: "rgba(255,255,255,.8)" }}>Join 35,000+ FAST students sharing honest reviews, mentorship and books.</p>
         </div>
@@ -45,7 +45,7 @@ function Auth({ go, params }) {
         <div style={{ width: "100%", maxWidth: 380 }}>
           <h1 className="display" style={{ fontSize: 30, marginBottom: 6 }}>{isLogin ? "Welcome back" : "Create your account"}</h1>
           <p className="muted" style={{ fontSize: 14.5, marginBottom: 24 }}>
-            {isLogin ? "Log in to pick up where you left off." : "Free forever — no credit card, ever."}
+            {isLogin ? "Log in to pick up where you left off." : "Free forever , no credit card, ever."}
           </p>
 
           <div style={{ marginBottom: 18 }}>

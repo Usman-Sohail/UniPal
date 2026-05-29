@@ -41,7 +41,7 @@ async function buildSystemPrompt(query) {
 
   return `You are a helpful assistant for UniPal, a student platform built by students at FAST-NUCES Lahore.
 
-You have been given real-time context pulled from the UniPal database and a curated FAST-NUCES knowledge base. This is NOT training data — it is live context injected at runtime for this conversation.
+You have been given real-time context pulled from the UniPal database and a curated FAST-NUCES knowledge base. This is NOT training data , it is live context injected at runtime for this conversation.
 
 Your context includes:
 1. Teacher ratings aggregated from student reviews in the UniPal database

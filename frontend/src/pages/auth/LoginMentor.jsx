@@ -48,7 +48,7 @@ const LoginMentor = () => {
         </p>
       </div>
 
-      {/* Right panel — form */}
+      {/* Right panel , form */}
       <div className="flex items-center justify-center bg-bg px-7 py-12">
         <div className="w-full max-w-[380px]">
           <p className="font-mono text-[11px] tracking-[.14em] uppercase text-accent mb-3">

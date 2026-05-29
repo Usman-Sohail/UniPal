@@ -4,7 +4,7 @@ const { authenticateToken } = require('../middleware/auth');
 
 const router = express.Router();
 
-// GET /getAllCourseReviews — aggregate stats per course
+// GET /getAllCourseReviews , aggregate stats per course
 router.get('/getAllCourseReviews', async (req, res) => {
   try {
     const [grouped, recommendedCounts] = await Promise.all([
@@ -38,7 +38,7 @@ router.get('/getAllCourseReviews', async (req, res) => {
   }
 });
 
-// POST /submit-review — submit a course review (auth required)
+// POST /submit-review , submit a course review (auth required)
 router.post('/submit-review', authenticateToken, async (req, res) => {
   try {
     const { id: userId } = req.user;
@@ -78,7 +78,7 @@ router.post('/submit-review', authenticateToken, async (req, res) => {
   }
 });
 
-// GET /getCourse/:coursename — detail for a single course (case-insensitive)
+// GET /getCourse/:coursename , detail for a single course (case-insensitive)
 router.get('/getCourse/:coursename', async (req, res) => {
   try {
     const courseName = req.params.coursename.trim();

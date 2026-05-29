@@ -9,39 +9,83 @@ import Avatar from "../../components/Avatar";
 const MentorProfile = () => {
   const { id: mentorId } = useParams();
   const navigate          = useNavigate();
-  const [mentor, setMentor]       = useState(null);
-  const [loading, setLoading]     = useState(true);
-  const [showModal, setShowModal] = useState(false);
-  const [requested, setRequested] = useState(false);
+  const [mentor, setMentor]         = useState(null);
+  const [loading, setLoading]       = useState(true);
+  const [showModal, setShowModal]   = useState(false);
+  const [message, setMessage]       = useState("");
+  const [requestStatus, setRequestStatus] = useState(null); // null | 'pending' | 'accepted' | 'rejected'
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError]           = useState("");
+
+  const token = localStorage.getItem("token");
 
   useEffect(() => {
     axios
       .get(`${import.meta.env.VITE_API_URL}/api/mentor-update/me/${mentorId}`)
       .then((res) => { setMentor(res.data); setLoading(false); })
-      .catch((err) => { console.error("Failed to fetch mentor profile:", err); setLoading(false); });
+      .catch(() => setLoading(false));
   }, [mentorId]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-bg">
-        <Navbar />
-        <div className="flex justify-center items-center h-64">
-          <p className="text-ink-2">Loading…</p>
-        </div>
-      </div>
-    );
-  }
+  // Check if student already sent a request
+  useEffect(() => {
+    if (!token) return;
+    axios
+      .get(`${import.meta.env.VITE_API_URL}/api/mentorship/my-request/${mentorId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      .then((res) => { if (res.data) setRequestStatus(res.data.status); })
+      .catch(() => {});
+  }, [mentorId, token]);
 
-  if (!mentor) {
-    return (
-      <div className="min-h-screen bg-bg">
-        <Navbar />
-        <div className="flex justify-center items-center h-64">
-          <p className="text-danger">Failed to load profile.</p>
-        </div>
+  const handleConfirm = async () => {
+    setSubmitting(true);
+    setError("");
+    try {
+      await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/mentorship/request/${mentorId}`,
+        { message },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      setRequestStatus("pending");
+      setShowModal(false);
+      setMessage("");
+    } catch (err) {
+      setError(err.response?.data?.error || "Something went wrong. Try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const buttonLabel = () => {
+    if (!token) return "Log in to send request";
+    if (requestStatus === "pending")  return "Request pending";
+    if (requestStatus === "accepted") return "Request accepted";
+    if (requestStatus === "rejected") return "Request rejected";
+    return "Send request";
+  };
+
+  const buttonDisabled =
+    !token ||
+    !!requestStatus ||
+    mentor?.availableSpots === 0;
+
+  if (loading) return (
+    <div className="min-h-screen bg-bg">
+      <Navbar />
+      <div className="flex justify-center items-center h-64">
+        <p className="text-ink-2">Loading…</p>
       </div>
-    );
-  }
+    </div>
+  );
+
+  if (!mentor) return (
+    <div className="min-h-screen bg-bg">
+      <Navbar />
+      <div className="flex justify-center items-center h-64">
+        <p className="text-danger">Failed to load profile.</p>
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-bg">
@@ -64,11 +108,7 @@ const MentorProfile = () => {
 
         {/* Profile card */}
         <div className="bg-surface border border-line rounded-xl overflow-hidden mb-5">
-
-          {/* Header band */}
           <div className="h-24 bg-accent-soft border-b border-accent-line" />
-
-          {/* Avatar + meta */}
           <div className="px-7 pb-7">
             <div className="flex items-end gap-5 -mt-12 mb-5">
               <Avatar
@@ -87,17 +127,14 @@ const MentorProfile = () => {
               {mentor.name}
             </h1>
             <p className="text-ink-2 mt-0.5">
-              {mentor.position}
-              {mentor.company ? ` @ ${mentor.company}` : ""}
+              {mentor.position}{mentor.company ? ` @ ${mentor.company}` : ""}
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mt-3 text-[13.5px]">
               <span className="flex items-center gap-1.5 text-ink-2">
                 <Star size={13} className="text-star fill-star" />
                 <strong className="text-ink">{mentor.rating}</strong>
-                <span className="text-ink-3">
-                  ({mentor.reviews ?? mentor.reviewCount ?? 0} reviews)
-                </span>
+                <span className="text-ink-3">({mentor.reviews ?? mentor.reviewCount ?? 0} reviews)</span>
               </span>
               {mentor.location && (
                 <span className="flex items-center gap-1.5 text-ink-2">
@@ -110,12 +147,8 @@ const MentorProfile = () => {
                 Responds in {mentor.responseTime}
               </span>
               {mentor.contact?.website && (
-                <a
-                  href={mentor.contact.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-1 text-accent hover:underline"
-                >
+                <a href={mentor.contact.website} target="_blank" rel="noreferrer"
+                  className="flex items-center gap-1 text-accent hover:underline">
                   <ExternalLink size={13} />
                   Website
                 </a>
@@ -138,10 +171,8 @@ const MentorProfile = () => {
             <h2 className="font-display font-semibold text-[19px] text-ink mb-3">Skills</h2>
             <div className="flex flex-wrap gap-2">
               {mentor.skills.map((skill, i) => (
-                <span
-                  key={i}
-                  className="inline-flex items-center text-[12.5px] font-medium text-ink-2 bg-surface border border-line px-2.5 py-1 rounded-full"
-                >
+                <span key={i}
+                  className="inline-flex items-center text-[12.5px] font-medium text-ink-2 bg-surface border border-line px-2.5 py-1 rounded-full">
                   {skill}
                 </span>
               ))}
@@ -151,9 +182,7 @@ const MentorProfile = () => {
 
         {/* Mentorship plan */}
         <div className="bg-surface border border-line rounded-xl p-6 mb-5">
-          <h2 className="font-display font-semibold text-[19px] text-ink mb-3">
-            Mentorship plan
-          </h2>
+          <h2 className="font-display font-semibold text-[19px] text-ink mb-3">Mentorship plan</h2>
           {mentor.mentorshipPlan?.description && (
             <p className="text-ink-2 text-[14.5px] leading-relaxed mb-4">
               {mentor.mentorshipPlan.description}
@@ -177,11 +206,11 @@ const MentorProfile = () => {
                 : "Fully booked"}
             </p>
             <button
-              disabled={requested || mentor.availableSpots === 0}
-              onClick={() => { if (!requested) setShowModal(true); }}
+              disabled={buttonDisabled}
+              onClick={() => { if (!buttonDisabled) setShowModal(true); }}
               className="bg-accent text-white font-semibold px-4 py-2.5 rounded-lg hover:bg-accent-ink transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
             >
-              {requested ? "Request sent" : "Send request"}
+              {buttonLabel()}
             </button>
           </div>
         </div>
@@ -204,24 +233,36 @@ const MentorProfile = () => {
             className="bg-surface border border-line rounded-xl shadow-lg p-7 w-full max-w-md"
           >
             <h2 className="font-display font-semibold text-[22px] text-ink mb-2">
-              Confirm request
+              Send request
             </h2>
-            <p className="text-ink-2 text-[14.5px] mb-6">
-              Send a mentorship request to{" "}
-              <span className="font-semibold text-ink">{mentor.name}</span>?
+            <p className="text-ink-2 text-[14.5px] mb-4">
+              Sending to <span className="font-semibold text-ink">{mentor.name}</span>.
+              Add an optional message.
             </p>
+
+            <textarea
+              rows={3}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Introduce yourself or explain what you're looking for…"
+              className="w-full bg-bg border border-line rounded-lg px-3.5 py-2.5 text-ink placeholder:text-ink-3 text-[14px] focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent-soft resize-none mb-4"
+            />
+
+            {error && <p className="text-danger text-[13.5px] mb-4">{error}</p>}
+
             <div className="flex justify-end gap-3">
               <button
-                onClick={() => setShowModal(false)}
+                onClick={() => { setShowModal(false); setError(""); }}
                 className="bg-surface text-ink border border-line font-semibold px-4 py-2.5 rounded-lg hover:bg-s2 transition-colors"
               >
                 Cancel
               </button>
               <button
-                onClick={() => { setRequested(true); setShowModal(false); }}
-                className="bg-accent text-white font-semibold px-4 py-2.5 rounded-lg hover:bg-accent-ink transition-colors"
+                onClick={handleConfirm}
+                disabled={submitting}
+                className="bg-accent text-white font-semibold px-4 py-2.5 rounded-lg hover:bg-accent-ink transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
               >
-                Confirm
+                {submitting ? "Sending…" : "Confirm"}
               </button>
             </div>
           </motion.div>

@@ -5,7 +5,7 @@ const Footer = () => {
     <footer className="bg-[#1F1B17]">
       <div className="max-w-[1180px] mx-auto px-7 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
 
-        {/* Col 1 — brand */}
+        {/* Col 1 , brand */}
         <div>
           <div className="flex items-center gap-2.5">
             <div className="w-[30px] h-[30px] rounded-lg bg-white/10 flex items-center justify-center text-white font-display font-semibold text-lg">
@@ -19,7 +19,7 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Col 2 — navigation */}
+        {/* Col 2 , navigation */}
         <div>
           <p className="font-mono text-[11px] tracking-[.12em] uppercase text-[#8A8170] mb-4">
             Explore
@@ -44,7 +44,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Col 3 — contact */}
+        {/* Col 3 , contact */}
         <div>
           <p className="font-mono text-[11px] tracking-[.12em] uppercase text-[#8A8170] mb-4">
             Contact

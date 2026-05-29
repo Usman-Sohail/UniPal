@@ -27,7 +27,7 @@ function formatMentor(mentor) {
   };
 }
 
-// POST /profile — update mentor profile
+// POST /profile , update mentor profile
 router.post('/profile', authenticateToken, upload.single('profileImage'), async (req, res) => {
   try {
     const mentorId = req.user?.id;
@@ -73,7 +73,7 @@ router.post('/profile', authenticateToken, upload.single('profileImage'), async 
   }
 });
 
-// GET /me/:id — get mentor by id (no auth required)
+// GET /me/:id , get mentor by id (no auth required)
 router.get('/me/:id', async (req, res) => {
   try {
     const mentor = await prisma.mentor.findUnique({
@@ -94,7 +94,7 @@ router.get('/me/:id', async (req, res) => {
   }
 });
 
-// GET /all-mentors — active mentors for browse page
+// GET /all-mentors , active mentors for browse page
 router.get('/all-mentors', async (req, res) => {
   try {
     const mentors = await prisma.mentor.findMany({

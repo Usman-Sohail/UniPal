@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>UniPal — Visual Directions</title>
+<title>UniPal , Visual Directions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
     text-transform: uppercase;
   }
 
-  /* ============ DIRECTION A — "The Ledger" terracotta editorial ============ */
+  /* ============ DIRECTION A , "The Ledger" terracotta editorial ============ */
   .A { font-family: 'Inter', sans-serif; background: #FAF7F2; color: #1F1B17; width: 100%; height: 100%; }
   .A-serif { font-family: 'Fraunces', serif; }
   .A-nav { display:flex; align-items:center; justify-content:space-between; padding: 22px 40px; border-bottom: 1px solid #E7DFD3; }
@@ -45,7 +45,7 @@
   .A-statnum { font-family:'Fraunces',serif; font-weight:600; font-size:38px; letter-spacing:-.02em; }
   .A-statlbl { font-size:13.5px; color:#5C5249; margin-top:2px; }
 
-  /* ============ DIRECTION B — "Campus" forest green, crisp academic ============ */
+  /* ============ DIRECTION B , "Campus" forest green, crisp academic ============ */
   .B { font-family:'Inter', sans-serif; background:#FBFAF7; color:#16201A; width:100%; height:100%; }
   .B-disp { font-family:'Space Grotesk', sans-serif; }
   .B-nav { display:flex; align-items:center; justify-content:space-between; padding:20px 40px; background:#fff; border-bottom:1px solid #E6E8E2; }
@@ -70,7 +70,7 @@
   .B-statnum { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:36px; letter-spacing:-.02em; }
   .B-statlbl { font-size:13.5px; color:#C9DBCF; margin-top:2px; }
 
-  /* ============ DIRECTION C — "Bulletin" muted teal, community board ============ */
+  /* ============ DIRECTION C , "Bulletin" muted teal, community board ============ */
   .C { font-family:'Inter', sans-serif; background:#F6F2EA; color:#1C2422; width:100%; height:100%; }
   .C-disp { font-family:'Bricolage Grotesque', sans-serif; }
   .C-nav { display:flex; align-items:center; justify-content:space-between; padding:20px 40px; }
@@ -240,7 +240,7 @@ const htmlC = `
       <div>
         <div class="C-tape">the student notice board</div>
         <h1 class="C-h1">Ask seniors.<br>Rate profs.<br><span>Pass it on.</span></h1>
-        <p class="C-lede">UniPal is the bulletin board for FAST-NUCES — honest reviews, mentors, free books, and answers from people who've been there.</p>
+        <p class="C-lede">UniPal is the bulletin board for FAST-NUCES , honest reviews, mentors, free books, and answers from people who've been there.</p>
         <div class="C-cta"><button class="C-btn" style="padding:12px 22px;font-size:15px;">Get started</button><button class="C-cta2">Pin a question</button></div>
       </div>
       <div class="C-card-stack">
@@ -290,17 +290,17 @@ const aOchre = recolorA('#A8762A');
 function App() {
   return (
     <DesignCanvas>
-      <DCSection id="recolor" title="The Ledger — accent options" subtitle="Same editorial layout you liked, different accent. All earthy, none Claude-ish. Pick one (or name another hue) and I'll build the full prototype on it.">
+      <DCSection id="recolor" title="The Ledger , accent options" subtitle="Same editorial layout you liked, different accent. All earthy, none Claude-ish. Pick one (or name another hue) and I'll build the full prototype on it.">
         <DCArtboard id="r-pine" label="Pine green · #2E6A4E" width={1180} height={920}><Board html={aPine} /></DCArtboard>
         <DCArtboard id="r-teal" label="Deep teal · #1E7E78" width={1180} height={920}><Board html={aTeal} /></DCArtboard>
         <DCArtboard id="r-slate" label="Slate blue · #3C5A86" width={1180} height={920}><Board html={aSlate} /></DCArtboard>
         <DCArtboard id="r-ochre" label="Burnt ochre · #A8762A" width={1180} height={920}><Board html={aOchre} /></DCArtboard>
         <DCArtboard id="r-terra" label="Terracotta (original, for reference) · #C2603F" width={1180} height={920}><Board html={htmlA} /></DCArtboard>
       </DCSection>
-      <DCSection id="dirs" title="UniPal — three visual directions" subtitle="Same content, three systems. Each obeys the brief: warm, student-made, no AI-slop. Tell me which to build out (or mix — e.g. 'B's color, A's serif').">
-        <DCArtboard id="A" label="A · The Ledger — terracotta editorial (Fraunces + Inter)" width={1180} height={920}><Board html={htmlA} /></DCArtboard>
-        <DCArtboard id="B" label="B · Campus — forest green, crisp academic (Space Grotesk + Inter)" width={1180} height={900}><Board html={htmlB} /></DCArtboard>
-        <DCArtboard id="C" label="C · Bulletin — teal + amber, community board (Bricolage + Inter)" width={1180} height={920}><Board html={htmlC} /></DCArtboard>
+      <DCSection id="dirs" title="UniPal , three visual directions" subtitle="Same content, three systems. Each obeys the brief: warm, student-made, no AI-slop. Tell me which to build out (or mix , e.g. 'B's color, A's serif').">
+        <DCArtboard id="A" label="A · The Ledger , terracotta editorial (Fraunces + Inter)" width={1180} height={920}><Board html={htmlA} /></DCArtboard>
+        <DCArtboard id="B" label="B · Campus , forest green, crisp academic (Space Grotesk + Inter)" width={1180} height={900}><Board html={htmlB} /></DCArtboard>
+        <DCArtboard id="C" label="C · Bulletin , teal + amber, community board (Bricolage + Inter)" width={1180} height={920}><Board html={htmlC} /></DCArtboard>
       </DCSection>
     </DesignCanvas>
   );
