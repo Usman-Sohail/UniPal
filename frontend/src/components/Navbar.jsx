@@ -1,13 +1,14 @@
 import { useState, useEffect, useRef } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [isLoggedIn] = useState(!!localStorage.getItem("token"));
+  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("token"));
   const navigate = useNavigate();
+  const location = useLocation();
   const moreRef = useRef(null);
   const profileRef = useRef(null);
 
@@ -18,6 +19,13 @@ const Navbar = () => {
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  // Sync login state across tabs
+  useEffect(() => {
+    const onStorage = () => setIsLoggedIn(!!localStorage.getItem("token"));
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const handleLogout = () => {
@@ -36,9 +44,10 @@ const Navbar = () => {
   const moreLinks = [
     { to: "/discussions", label: "Discussion Forum" },
     { to: "/bookdonation", label: "Book Donation" },
-    { to: "/questions", label: "Ask Question" },
-    { to: "/contact", label: "Contact Us" },
+    { to: "/about-us", label: "About Us" },
   ];
+
+  const isMoreActive = moreLinks.some((l) => location.pathname.startsWith(l.to));
 
   return (
     <>
@@ -80,12 +89,15 @@ const Navbar = () => {
             {/* More dropdown */}
             <div className="relative h-full flex items-center" ref={moreRef}>
               <button
-                className={`h-full flex items-center px-3 text-[14.5px] font-medium transition-colors ${
-                  isMoreOpen ? "text-ink" : "text-ink-2 hover:text-ink"
+                className={`relative h-full flex items-center px-3 text-[14.5px] font-medium transition-colors ${
+                  isMoreActive || isMoreOpen ? "text-ink font-semibold" : "text-ink-2 hover:text-ink"
                 }`}
                 onClick={() => setIsMoreOpen((v) => !v)}
               >
                 More ▾
+                {isMoreActive && (
+                  <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-accent rounded-full" />
+                )}
               </button>
               {isMoreOpen && (
                 <div className="absolute top-full left-0 mt-1 bg-surface border border-line rounded-xl shadow w-52 py-1.5 z-50">
@@ -93,7 +105,13 @@ const Navbar = () => {
                     <NavLink
                       key={link.to}
                       to={link.to}
-                      className="block px-4 py-2 text-[14px] text-ink-2 hover:bg-s2 hover:text-ink transition-colors"
+                      className={({ isActive }) =>
+                        `block px-4 py-2 text-[14px] transition-colors ${
+                          isActive
+                            ? "bg-accent-soft text-accent font-semibold"
+                            : "text-ink-2 hover:bg-s2 hover:text-ink"
+                        }`
+                      }
                       onClick={() => setIsMoreOpen(false)}
                     >
                       {link.label}
@@ -263,7 +281,7 @@ const Navbar = () => {
             </div>
             <button
               onClick={() => setIsLoginModalOpen(false)}
-              className="mt-4 w-full px-4 py-2 text-[14px] text-ink-3 hover:text-ink transition-colors"
+              className="mt-4 w-full px-4 py-2 text-[14px] text-ink-2 border border-line rounded-lg hover:bg-s2 transition-colors"
             >
               Cancel
             </button>

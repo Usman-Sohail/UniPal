@@ -63,7 +63,7 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="max-w-[1180px] mx-auto px-7 py-4 flex flex-col sm:flex-row justify-between items-center gap-2">
           <span className="text-[#8A8170] text-[12.5px]">
-            © 2026 UniPal · a student project
+            © {new Date().getFullYear()} UniPal · a student project
           </span>
           <span className="text-[#8A8170] text-[12.5px] font-mono">
             Made in Lahore

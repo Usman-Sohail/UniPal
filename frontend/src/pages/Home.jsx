@@ -89,10 +89,10 @@ const HomePage = () => {
             </p>
             <div className="flex items-center gap-3 pt-2">
               <Link
-                to="/signup"
+                to={localStorage.getItem("token") ? "/dashboard" : "/signup"}
                 className="bg-accent text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-accent-ink transition-colors"
               >
-                Get started
+                {localStorage.getItem("token") ? "Go to dashboard" : "Get started"}
               </Link>
               <Link
                 to="/teachers"

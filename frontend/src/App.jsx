@@ -36,6 +36,7 @@ import DashboardMentor from './pages/mentor-dashboard/MentorDashboard';
 
 import PrivateRoute from './components/PrivateRoute';
 import NotFound from './pages/NotFound';
+import AboutUs from './pages/AboutUs';
 
 function App() {
   return (
@@ -99,6 +100,7 @@ function App() {
               <Route path="donate-book" element={<DonateBook />} />
             </Route>
 
+            <Route path="/about-us" element={<AboutUs />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>

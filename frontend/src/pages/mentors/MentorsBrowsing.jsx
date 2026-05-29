@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Search, SlidersHorizontal, Star } from "lucide-react";
 import Navbar from "../../components/Navbar";
 import Avatar from "../../components/Avatar";
+import Pagination from "../../components/Pagination";
 import axios from "axios";
 
 const SKILLS_LIST = [
@@ -20,6 +20,8 @@ const MentorListing = () => {
   const [search, setSearch]               = useState("");
   const [selectedSkills, setSelectedSkills] = useState([]);
   const [mentors, setMentors]             = useState([]);
+  const [page, setPage]                   = useState(1);
+  const [perPage, setPerPage]             = useState(10);
 
   useEffect(() => {
     axios
@@ -46,16 +48,15 @@ const MentorListing = () => {
     return matchesSearch && matchesSkills;
   });
 
+  const pagedMentors = perPage === "All"
+    ? filtered
+    : filtered.slice((page - 1) * perPage, page * perPage);
+
   return (
     <div className="min-h-screen bg-bg">
       <Navbar />
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="max-w-[1180px] mx-auto px-7 py-10"
-      >
+      <div className="max-w-[1180px] mx-auto px-7 py-10">
         {/* Page header */}
         <div className="mb-8">
           <p className="font-mono text-[11px] tracking-[.14em] uppercase text-accent mb-2">
@@ -124,7 +125,7 @@ const MentorListing = () => {
                 <p className="text-ink-2 text-[15px]">No mentors found.</p>
               </div>
             ) : (
-              filtered.map((mentor) => (
+              pagedMentors.map((mentor) => (
                 <div
                   key={mentor._id}
                   className="bg-surface border border-line rounded-xl p-5 hover:border-accent-line hover:shadow transition-all"
@@ -213,8 +214,16 @@ const MentorListing = () => {
               ))
             )}
           </div>
+
+          <Pagination
+            total={filtered.length}
+            perPage={perPage}
+            page={page}
+            onPageChange={setPage}
+            onPerPageChange={(v) => { setPerPage(v); setPage(1); }}
+          />
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

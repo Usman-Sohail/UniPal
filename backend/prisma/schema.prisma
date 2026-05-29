@@ -14,6 +14,12 @@ enum TakeAgain {
   no
 }
 
+enum RequestStatus {
+  pending
+  accepted
+  rejected
+}
+
 // ─── Models ──────────────────────────────────────────────────────────────────
 
 model User {
@@ -25,9 +31,10 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  teacherReviews TeacherReview[]
-  courseReviews  CourseReview[]
-  bookDonations  BookDonation[]
+  teacherReviews       TeacherReview[]
+  courseReviews        CourseReview[]
+  bookDonations        BookDonation[]
+  mentorshipRequests   MentorshipRequest[]
 
   @@map("users")
 }
@@ -54,6 +61,8 @@ model Mentor {
   availableSpots        Int      @default(1)
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
+
+  mentorshipRequests    MentorshipRequest[]
 
   @@index([isActive])
   @@map("mentors")
@@ -129,4 +138,21 @@ model BookDonation {
   @@index([donatedById])
   @@index([title, author])
   @@map("book_donations")
+}
+
+model MentorshipRequest {
+  id        String        @id @default(uuid()) @db.Uuid
+  studentId String        @db.Uuid
+  student   User          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  mentorId  String        @db.Uuid
+  mentor    Mentor        @relation(fields: [mentorId], references: [id], onDelete: Cascade)
+  status    RequestStatus @default(pending)
+  message   String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@unique([studentId, mentorId])
+  @@index([mentorId])
+  @@index([studentId])
+  @@map("mentorship_requests")
 }

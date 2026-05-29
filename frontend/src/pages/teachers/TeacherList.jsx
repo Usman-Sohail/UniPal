@@ -3,10 +3,13 @@ import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import Navbar from '../../components/Navbar';
+import Pagination from '../../components/Pagination';
 
 function TeacherList() {
   const [searchQuery, setSearchQuery] = useState('');
   const [teacherStats, setTeacherStats] = useState([]);
+  const [page, setPage]       = useState(1);
+  const [perPage, setPerPage] = useState(10);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,6 +25,10 @@ function TeacherList() {
   const filteredTeachers = teacherStats.filter((teacher) =>
     teacher.teacherName.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  const pagedTeachers = perPage === "All"
+    ? filteredTeachers
+    : filteredTeachers.slice((page - 1) * perPage, page * perPage);
 
   const handleCardClick = (teacher) => {
     navigate('/teacher-details', { state: { teacherName: teacher.teacherName } });
@@ -69,7 +76,7 @@ function TeacherList() {
         {/* Cards */}
         {filteredTeachers.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredTeachers.map((teacher, index) => (
+            {pagedTeachers.map((teacher, index) => (
               <div
                 key={index}
                 onClick={() => handleCardClick(teacher)}
@@ -121,6 +128,14 @@ function TeacherList() {
             </p>
           </div>
         )}
+
+        <Pagination
+          total={filteredTeachers.length}
+          perPage={perPage}
+          page={page}
+          onPageChange={setPage}
+          onPerPageChange={(v) => { setPerPage(v); setPage(1); }}
+        />
       </div>
     </div>
   );

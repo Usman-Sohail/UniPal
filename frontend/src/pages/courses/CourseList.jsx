@@ -3,10 +3,13 @@ import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import Navbar from '../../components/Navbar';
+import Pagination from '../../components/Pagination';
 
 function CourseList() {
   const [searchQuery, setSearchQuery] = useState('');
   const [courses, setCourses] = useState([]);
+  const [page, setPage]       = useState(1);
+  const [perPage, setPerPage] = useState(10);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,6 +25,10 @@ function CourseList() {
   const filteredCourses = courses.filter((course) =>
     course.courseName.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  const pagedCourses = perPage === "All"
+    ? filteredCourses
+    : filteredCourses.slice((page - 1) * perPage, page * perPage);
 
   const handleCardClick = (course) => {
     navigate('/course-details', { state: { courseName: course.courseName } });
@@ -69,7 +76,7 @@ function CourseList() {
         {/* Cards */}
         {filteredCourses.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredCourses.map((course, index) => (
+            {pagedCourses.map((course, index) => (
               <div
                 key={index}
                 onClick={() => handleCardClick(course)}
@@ -120,6 +127,14 @@ function CourseList() {
             </p>
           </div>
         )}
+
+        <Pagination
+          total={filteredCourses.length}
+          perPage={perPage}
+          page={page}
+          onPageChange={setPage}
+          onPerPageChange={(v) => { setPerPage(v); setPage(1); }}
+        />
       </div>
     </div>
   );

@@ -2,12 +2,15 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
 import Navbar from "../../components/Navbar";
+import Pagination from "../../components/Pagination";
 import axios from "axios";
 
 const BookDonation = () => {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState("");
-  const [books, setBooks] = useState([]);
+  const [books, setBooks]   = useState([]);
+  const [page, setPage]     = useState(1);
+  const [perPage, setPerPage] = useState(10);
 
   useEffect(() => {
     axios
@@ -21,6 +24,10 @@ const BookDonation = () => {
       field?.toLowerCase().includes(searchQuery.toLowerCase())
     )
   );
+
+  const pagedBooks = perPage === "All"
+    ? filteredBooks
+    : filteredBooks.slice((page - 1) * perPage, page * perPage);
 
   return (
     <div className="min-h-screen bg-bg">
@@ -59,7 +66,7 @@ const BookDonation = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredBooks.map((book) => (
+            {pagedBooks.map((book) => (
               <div
                 key={book._id}
                 onClick={() => navigate(`/books/${book._id}`, { state: book })}
@@ -92,6 +99,14 @@ const BookDonation = () => {
             ))}
           </div>
         )}
+
+        <Pagination
+          total={filteredBooks.length}
+          perPage={perPage}
+          page={page}
+          onPageChange={setPage}
+          onPerPageChange={(v) => { setPerPage(v); setPage(1); }}
+        />
       </div>
     </div>
   );

@@ -20,6 +20,7 @@ app.use('/api/mentor',         require('./routes/mentor-signup'));
 app.use('/api/mentor-update',  require('./routes/mentor-profile'));
 app.use('/api/donation',       require('./routes/donations'));
 app.use('/api/users',          require('./routes/users'));
+app.use('/api/chatbot',        require('./routes/chatbot'));
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 

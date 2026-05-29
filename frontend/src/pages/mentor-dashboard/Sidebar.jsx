@@ -1,5 +1,5 @@
-import { NavLink } from "react-router-dom";
-import { LayoutDashboard, MessageSquare, Users, UserCog } from "lucide-react";
+import { NavLink, Link } from "react-router-dom";
+import { LayoutDashboard, MessageSquare, Users, UserCog, ArrowLeft } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Overview",      path: "/dashboard-mentor/",           icon: LayoutDashboard, end: true },
@@ -44,8 +44,14 @@ const Sidebar = () => {
       </nav>
 
       {/* Footer */}
-      <div className="px-5 py-4 border-t border-line">
-        <p className="text-[11px] text-ink-3">Mentor dashboard</p>
+      <div className="px-3 py-4 border-t border-line">
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13.5px] font-medium text-ink-2 hover:bg-s2 hover:text-ink transition-colors"
+        >
+          <ArrowLeft size={16} className="shrink-0" />
+          Back to main site
+        </Link>
       </div>
     </aside>
   );
